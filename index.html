@@ -68,6 +68,7 @@ h2{font-size:1.02rem}
 }
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;min-width:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picbtns{display:inline-flex;flex-wrap:wrap;gap:8px}   /* V22: share picture and PDF wrap together, so on a phone they stay side by side */
 .btn{font:inherit;font-size:.93rem;font-weight:600;border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);padding:.5rem .9rem;border-radius:9px;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;box-shadow:0 1px 2px var(--shadow);transition:border-color .15s,color .15s,background-color .15s}
 .btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -249,7 +250,8 @@ details.help a{color:var(--accent);word-break:break-all}
         </div>
       <div class="row">
         <button class="btn primary" id="btnSave" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.75M5 7.5l3 3 3-3"/><path d="M2.75 11.5v1.25c0 .7.55 1.25 1.25 1.25h8c.7 0 1.25-.55 1.25-1.25V11.5"/></svg>下載 JPG</button>
-        <button class="btn" id="btnShare" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.75"/><circle cx="4" cy="8" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="m5.5 7.1 5-2.7M5.5 8.9l5 2.7"/></svg>分享圖片</button>
+        <span class="picbtns"><button class="btn" id="btnShare" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.75"/><circle cx="4" cy="8" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="m5.5 7.1 5-2.7M5.5 8.9l5 2.7"/></svg>分享圖片</button>
+        <button class="btn" id="btnPdf" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.75H4.5A1.75 1.75 0 0 0 2.75 3.5v9a1.75 1.75 0 0 0 1.75 1.75h7a1.75 1.75 0 0 0 1.75-1.75V6z"/><path d="M9 1.75V6h4.25"/><path d="M5.5 9.25h5M5.5 11.75h3.5"/></svg>下載 PDF</button></span>
         <span class="outinfo" id="outInfo"></span>
       </div>
       <p class="status" id="saveMsg" aria-live="polite"></p>
@@ -260,6 +262,7 @@ details.help a{color:var(--accent);word-break:break-all}
           <p>線色用高反差色盤，每條比較線另配不同線型，黑白雷射印表機印出來也分得開；淺色線加深色外框，線經過坡度色帶時加白邊。</p>
           <p>實走紀錄（有時間戳記）會先去除停留時的 GPS 漂移：點與點至少相距 8 m。每條路線的「調整」可以選一段、反轉方向、鏡像成原路折返、依里程樁的實際距離等比例校正、改名稱與簡稱、換線色與線型、標揹負、寫備註，也能選要標在圖上的點。</p>
           <p>標了揹負（重裝／輕裝）的路線，剖面上方會畫出它的距離，並列入「坡度帶與揹負」；勾「列入坡度分級表」的路線列在表中，預設是主路線與實走紀錄。坡度每 100 m 一格；最陡的 300 m／1 km＝任一連續 300 m／1 km 的淨升換算成坡度。</p>
+          <p>PDF：所有頁面合成一個 PDF 檔，多頁也只有一個檔案；每頁的 JPG 原樣放進 PDF，不再壓縮。訊息 App 傳圖片時常會壓縮畫質，改傳 PDF 檔，對方打開就是 300 dpi 原圖。</p>
           <p class="hint">地形資料：內政部 20 公尺網格數值地形模型資料；圖磚由 OsmHackTW terrain-rgb 於 2023 年轉製。此開放資料依政府資料開放授權條款（Open Government Data License）進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：<a href="https://data.gov.tw/license" target="_blank" rel="noopener">https://data.gov.tw/license</a></p>
         </details>
     </section>
@@ -311,6 +314,8 @@ details.help a{color:var(--accent);word-break:break-all}
     '加入 GPX 後，這裡會出現圖卡。': 'Add a GPX file to see the card here.',
     '下載 JPG': 'Download JPG',
     '分享圖片': 'Share',
+    '下載 PDF': 'Download PDF', '分享 PDF': 'Share PDF', '產生 PDF 中…': 'Creating PDF…',   // V22
+    'PDF：所有頁面合成一個 PDF 檔，多頁也只有一個檔案；每頁的 JPG 原樣放進 PDF，不再壓縮。訊息 App 傳圖片時常會壓縮畫質，改傳 PDF 檔，對方打開就是 300 dpi 原圖。': 'PDF: all pages in one PDF file, a single file even with several pages; each page’s JPG goes into the PDF as is, with no further compression. Messaging apps often compress images; send the PDF file instead and recipients open the original 300 dpi pages.',
     '© 2026 Shainy Hsu｜路線剖面比較｜': '© 2026 Shainy Hsu | Multi-Route Profile Comparison | ',
     '使用條款': 'License',
     '所有工具': 'All tools',
@@ -1537,6 +1542,7 @@ details.help a{color:var(--accent);word-break:break-all}
   function drawPreview() {
     var D = cardData(), box = $('pages'), em = $('prevEmpty');
     $('btnSave').disabled = !D; $('btnShare').disabled = !D;
+    $('btnPdf').disabled = !D; $('btnPdf').lastChild.nodeValue = _t(canSharePdf() ? '分享 PDF' : '下載 PDF');   // V22
     drawEdit(); if (!$('edPanel').contains(document.activeElement)) renderEdit();
     if (!D) { box.replaceChildren(); box.hidden = true; em.hidden = false; $('outInfo').textContent = ''; $('btnSave').lastChild.nodeValue = _t('下載 JPG'); return; }
     var doc = buildDoc(D, S.ori), dpr = Math.min(2, window.devicePixelRatio || 1), wcss = Math.max(240, box.clientWidth || $('prev').clientWidth || 600);
@@ -1852,6 +1858,49 @@ details.help a{color:var(--accent);word-break:break-all}
     if (IN_CLAUDE || !navigator.canShare || !navigator.share) return false;
     try { return navigator.canShare({ files: [new File([new Uint8Array([255, 216, 255])], 'x.jpg', { type: 'image/jpeg' })] }); } catch (e) { return false; }
   }
+  var PDF_SHARE = null;
+  function canSharePdf() {   // V22: asked once; where the browser takes a PDF in its share sheet, the PDF button shares, otherwise it downloads
+    if (typeof PDF_SHARE !== 'boolean') {   // also before the var line has run
+      PDF_SHARE = false;
+      if (!IN_CLAUDE && navigator.canShare && navigator.share) try { PDF_SHARE = navigator.canShare({ files: [new File([new Uint8Array([37, 80, 68, 70])], 'x.pdf', { type: 'application/pdf' })] }); } catch (e) { PDF_SHARE = false; }
+    }
+    return PDF_SHARE;
+  }
+  function jpgSize(u) {   // V22: width, height and colour channels from the JPEG frame header (SOFn)
+    if (u[0] !== 0xFF || u[1] !== 0xD8) return null;
+    for (var i = 2; i + 9 < u.length && u[i] === 0xFF; ) {
+      var m = u[i + 1];
+      if (m === 0xFF) { i++; continue; }   // fill byte
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { h: u[i + 5] << 8 | u[i + 6], w: u[i + 7] << 8 | u[i + 8], c: u[i + 9] };
+      i += 2 + (u[i + 2] << 8 | u[i + 3]);
+    }
+    return null;
+  }
+  function pdfOfJpgs(pages, title, by) {   // V22: [{ u: JPEG bytes, pw, ph: page in pt }] → one PDF; each JPEG goes in byte for byte (DCTDecode), so no page is compressed again
+    var enc = new TextEncoder(), parts = [], at = 0, xref = [], n = 4 + pages.length * 3;
+    function put(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); at += b.length; }
+    function obj(k, s) { xref[k] = at; put(k + ' 0 obj\n' + s + '\nendobj\n'); }
+    function utf16(s) { var h = '<FEFF'; for (var i = 0; i < s.length; i++) h += ('000' + s.charCodeAt(i).toString(16)).slice(-4); return h + '>'; }
+    function two(v) { return (v < 10 ? '0' : '') + v; }
+    var d = new Date(), z = -d.getTimezoneOffset(), az = Math.abs(z);
+    put(new Uint8Array([37, 80, 68, 70, 45, 49, 46, 52, 10, 37, 226, 227, 207, 211, 10]));   // %PDF-1.4, then a comment marking the file as binary
+    obj(1, '<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /DisplayDocTitle true >> >>');
+    obj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map(function (p, i) { return (4 + i * 3) + ' 0 R'; }).join(' ') + '] >>');
+    obj(3, '<< /Title ' + utf16(title) + ' /Creator ' + utf16(by) + ' /CreationDate (D:' + d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + two(d.getHours()) + two(d.getMinutes()) + two(d.getSeconds()) + (z < 0 ? '-' : '+') + two(Math.floor(az / 60)) + "'" + two(az % 60) + "') >>");
+    pages.forEach(function (p, i) {
+      var k = 4 + i * 3, s = jpgSize(p.u), draw = 'q ' + p.pw + ' 0 0 ' + p.ph + ' 0 0 cm /Im0 Do Q';
+      if (!s || (s.c !== 1 && s.c !== 3)) throw new Error('jpeg');
+      obj(k, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + p.pw + ' ' + p.ph + '] /Resources << /XObject << /Im0 ' + (k + 1) + ' 0 R >> >> /Contents ' + (k + 2) + ' 0 R >>');
+      xref[k + 1] = at;
+      put((k + 1) + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + s.w + ' /Height ' + s.h + ' /ColorSpace /Device' + (s.c === 1 ? 'Gray' : 'RGB') + ' /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.u.length + ' >>\nstream\n');
+      put(p.u); put('\nendstream\nendobj\n');
+      obj(k + 2, '<< /Length ' + draw.length + ' >>\nstream\n' + draw + '\nendstream');
+    });
+    var x = at, t = 'xref\n0 ' + n + '\n0000000000 65535 f \n';
+    for (var j = 1; j < n; j++) t += ('000000000' + xref[j]).slice(-10) + ' 00000 n \n';
+    put(t + 'trailer\n<< /Size ' + n + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + x + '\n%%EOF\n');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
 
   // ================= state =================
   window.SAVEKIT_HOOK = { app: 'rpc', key: 'rpc.state',   // V5: save link and file (see the save kit at the end)
@@ -1951,6 +2000,20 @@ details.help a{color:var(--accent);word-break:break-all}
         }).catch(function (e) { msg(String(e && e.message || e)); }).then(function () { b.disabled = false; });
       });
     }
+    $('btnPdf').addEventListener('click', function () {   // V22: all A4 pages as one PDF file; messaging apps pass a file on as it is, while they often re-compress images
+      var b = this; b.disabled = true; msg(_t('產生 PDF 中…'));
+      makeJpgs().then(function (list) {
+        return Promise.all(list.map(function (o) { return o.blob.arrayBuffer(); })).then(function (bufs) {
+          var pt = A4[S.ori], name = fileName(0, 1).replace(/\.jpg$/, '.pdf'), title = S.title || (mainR() && mainR().name) || name;
+          var pdf = pdfOfJpgs(bufs.map(function (u) { return { u: new Uint8Array(u), pw: pt[0], ph: pt[1] }; }), title, 'https://shainyhsu.github.io/multi-route-profile-comparison/');
+          if (canSharePdf()) {
+            var f = new File([pdf], name, { type: 'application/pdf' });
+            return navigator.share({ files: [f], title: title }).then(function () { msg(_t('已開啟分享。')); }, function (e) { if (e && e.name === 'AbortError') msg(''); else return saveBlob(pdf, name); });   // cancelled: nothing; not allowed here: save
+          }
+          return saveBlob(pdf, name);
+        });
+      }).catch(function (e) { msg(String(e && e.message || e)); }).then(function () { b.disabled = false; });
+    });
     $('langBtn').addEventListener('click', function () {
       LANG = LANG === 'en' ? 'zh' : 'en'; lsSet('rpc.lang', LANG); applyLang();
       swapNames();

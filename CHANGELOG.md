@@ -2,6 +2,7 @@
 
 Newest first. Each update of the page is one version. Times are Taiwan time (UTC+8).
 
+- V22 | 2026-12-04 23:12 | New Share PDF button next to Share (Download PDF where the browser cannot share it): all A4 pages in one PDF file, each page's JPG put in unchanged, so a messaging app that compresses images passes the full 300 dpi pages on. The JPG buttons are unchanged.
 - V21 | 2026-11-25 09:35 | The light/dark switch now also keeps <meta name="color-scheme"> in step with the theme, as Modern Web Guidance asks; colors and layout unchanged.
 - V20 | 2026-11-25 09:01 | Modern Web Guidance cleanup, results and layout unchanged: JSZip, loaded only for KMZ files, is checked with Subresource Integrity, and two lists are cleared with replaceChildren() instead of innerHTML.
 - V19 | 2026-11-13 09:36 | Added a classic favicon.ico tab icon for older browsers and search tools.
