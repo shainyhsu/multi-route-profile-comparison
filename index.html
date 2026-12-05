@@ -249,9 +249,9 @@ details.help a{color:var(--accent);word-break:break-all}
           <p class="hint">A4、300 dpi，四邊留 10 mm 列印邊界；內容多時分成多頁。</p>
         </div>
       <div class="row">
-        <button class="btn primary" id="btnSave" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.75M5 7.5l3 3 3-3"/><path d="M2.75 11.5v1.25c0 .7.55 1.25 1.25 1.25h8c.7 0 1.25-.55 1.25-1.25V11.5"/></svg>下載 JPG</button>
-        <span class="picbtns"><button class="btn" id="btnShare" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.75"/><circle cx="4" cy="8" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="m5.5 7.1 5-2.7M5.5 8.9l5 2.7"/></svg>分享圖片</button>
-        <button class="btn" id="btnPdf" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.75H4.5A1.75 1.75 0 0 0 2.75 3.5v9a1.75 1.75 0 0 0 1.75 1.75h7a1.75 1.75 0 0 0 1.75-1.75V6z"/><path d="M9 1.75V6h4.25"/><path d="M5.5 9.25h5M5.5 11.75h3.5"/></svg>下載 PDF</button></span>
+        <button class="btn primary" id="btnSave" type="button" disabled data-umami-event="profile-export" data-umami-event-as="jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.75M5 7.5l3 3 3-3"/><path d="M2.75 11.5v1.25c0 .7.55 1.25 1.25 1.25h8c.7 0 1.25-.55 1.25-1.25V11.5"/></svg>下載 JPG</button>
+        <span class="picbtns"><button class="btn" id="btnShare" type="button" hidden data-umami-event="profile-export" data-umami-event-as="jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.75"/><circle cx="4" cy="8" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="m5.5 7.1 5-2.7M5.5 8.9l5 2.7"/></svg>分享圖片</button>
+        <button class="btn" id="btnPdf" type="button" disabled data-umami-event="profile-export" data-umami-event-as="pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.75H4.5A1.75 1.75 0 0 0 2.75 3.5v9a1.75 1.75 0 0 0 1.75 1.75h7a1.75 1.75 0 0 0 1.75-1.75V6z"/><path d="M9 1.75V6h4.25"/><path d="M5.5 9.25h5M5.5 11.75h3.5"/></svg>下載 PDF</button></span>
         <span class="outinfo" id="outInfo"></span>
       </div>
       <p class="status" id="saveMsg" aria-live="polite"></p>
@@ -1323,6 +1323,7 @@ details.help a{color:var(--accent);word-break:break-all}
       if (S.title === _t(S_TITLE)) S.title = ''; if (S.sub === _t(S_SUB)) S.sub = '';
       syncInputs(); msgs.push(_t('已用新檔案取代範例路線。'));
     }
+    var n0 = ROUTES.length;   // V23: the stats count the step to a second route of the user's own
     files.reduce(function (pr, f) {
       return pr.then(function () {
         return readFile(f).then(function (p) { addParsed(p, f.name); }, function (e) { msgs.push(_f('{0} 沒有加入：{1}', f.name, e.message || e)); });
@@ -1331,6 +1332,7 @@ details.help a{color:var(--accent);word-break:break-all}
       if (msgs.length) err(msgs.join('\n'));
       if (!S.title && mainR()) $('cTitle').placeholder = mainR().name;
       renderList(); refresh();
+      if (n0 < 2 && ROUTES.length >= 2 && window.umami) umami.track('profile-route2');
     });
   }
   function paren(t) { return LANG === 'en' ? ' (' + t + ')' : '（' + t + '）'; }
@@ -2297,6 +2299,6 @@ details.help a{color:var(--accent);word-break:break-all}
   b.addEventListener('click',function(){d.open=!d.open;s()});
   new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});t();s();
 })()</script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="63c8bf83-5826-4ce5-bda6-06b1946cbe8b"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="63c8bf83-5826-4ce5-bda6-06b1946cbe8b" data-domains="shainyhsu.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
 <script>(function(){var r=document.documentElement,b=document.getElementById("themeToggle");if(!b)return;var SUN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',MOON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';function sync(){var d=r.getAttribute("data-theme")!=="light",m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=d?"dark":"light";b.innerHTML=d?SUN:MOON;var l=d?"切換為淺色模式 / Light mode":"切換為深色模式 / Dark mode";b.title=l;b.setAttribute("aria-label",l)}b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}sync();try{window.dispatchEvent(new CustomEvent("themechange",{detail:n}))}catch(e){}});sync()})()</script>
 </body></html>
