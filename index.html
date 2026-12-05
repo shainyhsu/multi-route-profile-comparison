@@ -1323,7 +1323,7 @@ details.help a{color:var(--accent);word-break:break-all}
       if (S.title === _t(S_TITLE)) S.title = ''; if (S.sub === _t(S_SUB)) S.sub = '';
       syncInputs(); msgs.push(_t('已用新檔案取代範例路線。'));
     }
-    var n0 = ROUTES.length;   // V23: the stats count the step to a second route of the user's own
+    var n0 = ROUTES.length;   // stats: the user's own first and second routes
     files.reduce(function (pr, f) {
       return pr.then(function () {
         return readFile(f).then(function (p) { addParsed(p, f.name); }, function (e) { msgs.push(_f('{0} 沒有加入：{1}', f.name, e.message || e)); });
@@ -1332,6 +1332,7 @@ details.help a{color:var(--accent);word-break:break-all}
       if (msgs.length) err(msgs.join('\n'));
       if (!S.title && mainR()) $('cTitle').placeholder = mainR().name;
       renderList(); refresh();
+      if (n0 < 1 && ROUTES.length >= 1 && window.umami) umami.track('profile-file');
       if (n0 < 2 && ROUTES.length >= 2 && window.umami) umami.track('profile-route2');
     });
   }
@@ -2260,7 +2261,7 @@ details.help a{color:var(--accent);word-break:break-all}
     });
   }
   var longOnly = false;
-  function longNote(u) { var f = longOnly && /#s=/.test(u) ? '\n' + T('暫時無法產生短連結，先給完整連結。', 'A short link could not be made right now, so this is the full link.') : ''; longOnly = false; return f + (u.length > 4800 ? '\n' + T('連結有 ' + u.length.toLocaleString() + ' 個字，LINE 可能會截斷；傳給自己用 Email，或改用檔案。', 'The link is ' + u.length.toLocaleString() + ' characters long and LINE may cut it; send it by email, or use the file.') : ''); }
+  function longNote(u) { var f = longOnly && /#s=/.test(u) ? '\n' + T('暫時無法產生短連結，先給完整連結。', 'A short link could not be made right now, so this is the full link.') : ''; longOnly = false; return f + (u.length > 4800 ? '\n' + T('連結有 ' + u.length.toLocaleString() + ' 個字，訊息 App 可能會截斷；傳給自己用 Email，或改用檔案。', 'The link is ' + u.length.toLocaleString() + ' characters long and messaging apps may cut it; send it by email, or use the file.') : ''); }
   pop.addEventListener('click', function (e) {
     var b = e.target.closest('[data-sk]'); if (!b) return;
     var a = b.getAttribute('data-sk'), mode = null;
@@ -2269,6 +2270,7 @@ details.help a{color:var(--accent);word-break:break-all}
       pend = a;
       link(mode).then(function (u) {
         pend = null;
+        if (window.umami) umami.track('profile-share', { as: 'link' });   // stats: a save link made, shared or copied
         var c = getCase(), ver = c && /#k=/.test(u) ? T('（第 ' + c.v + ' 版）', ' (version ' + c.v + ')') : '';
         if (a === 'share' && navigator.share) navigator.share({ title: document.title, url: u }).then(function () { say(T('已分享', 'Shared') + ver + T('。打開這條連結就會載入這份資料。', '. Opening the link loads this data.') + longNote(u)); }, function (er) { say(er && er.name === 'NotAllowedError' ? T('短連結好了，請再按一次「分享連結」。', 'The short link is ready; tap Share link again.') : ''); });
         else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { say(T('已複製儲存連結', 'Save link copied') + ver + T('。', '.') + longNote(u)); }, function () { prompt(T('複製這條連結：', 'Copy this link:'), u); });
