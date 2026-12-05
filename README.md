@@ -37,6 +37,7 @@ Copyright (c) 2026 Shainy Hsu. All rights reserved. See [LICENSE](LICENSE).
 
 Newest first. Times are Taiwan time (UTC+8). Also kept in [CHANGELOG.md](CHANGELOG.md).
 
+- V23 | 2026-12-06 07:03 | The note on a very long save link says messaging apps may cut it, without naming one app.
 - V22 | 2026-12-04 23:12 | New Share PDF button next to Share (Download PDF where the browser cannot share it): all A4 pages in one PDF file, each page's JPG put in unchanged, so a messaging app that compresses images passes the full 300 dpi pages on. The JPG buttons are unchanged.
 - V21 | 2026-11-25 09:35 | The light/dark switch now also keeps <meta name="color-scheme"> in step with the theme, as Modern Web Guidance asks; colors and layout unchanged.
 - V20 | 2026-11-25 09:01 | Modern Web Guidance cleanup, results and layout unchanged: JSZip, loaded only for KMZ files, is checked with Subresource Integrity, and two lists are cleared with replaceChildren() instead of innerHTML.
