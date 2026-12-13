@@ -958,7 +958,7 @@ details.help a{color:var(--accent);word-break:break-all}
     function corr(u, v) { var m = u.length, mu = 0, mv = 0, su = 0, sv = 0, sx = 0, j; for (j = 0; j < m; j++) { mu += u[j] / m; mv += v[j] / m; } for (j = 0; j < m; j++) { su += (u[j] - mu) * (u[j] - mu); sv += (v[j] - mv) * (v[j] - mv); sx += (u[j] - mu) * (v[j] - mv); } return su > 0 && sv > 0 ? sx / Math.sqrt(su * sv) : 1; }
     return { ratio: p.len / 1000 / (span || 1), r: corr(A, B), rRev: corr(A, Bv) };
   }
-  function effortOf(p, segs, body, tf, rest) {   // work: W = Σ m·g·max(dz, 0), N = Σ m·g·max(−dz, 0) in kJ (V25: N is no longer shown, kept for checks); activity: Σ (modelW − rest)·t in kcal over each 20 m step at its own speed (tf), null without tf
+  function effortOf(p, segs, body, tf, rest) {   // work: W = Σ m·g·max(dz, 0), N = Σ m·g·max(−dz, 0) in kJ (N is not shown on the card or the table since 2026-12-13 14:32, kept for checks); activity: Σ (modelW − rest)·t in kcal over each 20 m step at its own speed (tf), null without tf
     var X = p.x, Z = p.z, n = X.length, w = [0, 0], wn = [0, 0], e = tf ? [0, 0] : null;
     segs.forEach(function (sg) {
       var xs = [sg.a], zs = [zAt(X, Z, sg.a)], up = 0, dn = 0, j0 = 0, j1 = 0, i;
@@ -1688,7 +1688,7 @@ details.help a{color:var(--accent);word-break:break-all}
         txt(g, t1, X1, gy, fGeo, '#3e544a'); g.fillStyle = '#bdc9bf'; g.fillRect(gx, gy - 4.5, 1, 9);
         txt(g, '↑' + nf(q.up) + ' ↓' + nf(q.dn) + ' m', gx + 7, gy, fGeo, '#3e544a');
         o.pk.forEach(function (ln, i) { ln.forEach(function (k) { txt(g, k.t, X1 + k.x, by + 15.5 + 2 + i * 14.93 + 7.5, fPack(k.b), k.b ? '#243f33' : '#3e544a'); }); });
-        [[q.w, M.w[0], '↑ ']].forEach(function (m, j) {   // V25: uphill work only; downhill work beside it was read as something to add or subtract (Shainy 2026-12-13)
+        [[q.w, M.w[0], '↑ ']].forEach(function (m, j) {   // uphill work only; downhill work beside it was read as something to add or subtract (Shainy 2026-12-13 14:32)
           var vs = m[2] + rangeTxt(m[0], kjTxt), f = fV, w0 = tw(vs, f), yy = by + j * 26;
           if (w0 > WM[0]) f = F(800, 15.5 * WM[0] / w0);
           txt(g, vs, XM[0], yy + 8.5, f, acc);
