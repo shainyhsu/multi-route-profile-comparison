@@ -69,6 +69,15 @@ h2{font-size:1.02rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;min-width:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .picbtns{display:inline-flex;flex-wrap:wrap;gap:8px}   /* V22: share picture and PDF wrap together, so on a phone they stay side by side */
+.btn[hidden]{display:none}   /* V24: .btn sets display, so hidden needs saying */
+.pks{display:grid;min-width:0}
+.pk{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.pk:first-child{border-top:0;padding-top:2px}
+.pk-h{display:flex;align-items:center;gap:8px;min-width:0}
+.pk-n{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1rem}
+.pk-v{flex:none;font-family:var(--font-num),var(--font-ui);font-weight:600;color:var(--ink2);font-size:.95rem;white-space:nowrap}
+.pk-l{min-width:4.2em;color:var(--ink2)}
+.pk .inline input[type=number]{width:4.6rem}
 .btn{font:inherit;font-size:.93rem;font-weight:600;border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);padding:.5rem .9rem;border-radius:9px;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;box-shadow:0 1px 2px var(--shadow);transition:border-color .15s,color .15s,background-color .15s}
 .btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -208,6 +217,7 @@ details.help a{color:var(--accent);word-break:break-all}
   <details class="help intro" id="introHelp"><summary>說明</summary>
     <p>把幾條登山路線的距離與高度剖面放在同一張圖比較。第一條是主路線，依坡度分色；其他路線從同一個起點畫起，線尾標終點名稱與實際海拔。</p>
     <p>圖卡含 1:1 實際比例剖面、高度剖面、圖例、坡度帶與坡度分級表，存成 A4 直式或橫式 JPG（300 dpi，直式 2,480 × 3,508 px）；路線多時自動分成多頁。</p>
+    <p>負荷比較：依體重與各路線背重，估算上坡正功與行走熱量，另存成一張直式長圖（JPG／PDF）。</p>
     <p>檔案只在你的瀏覽器裡處理，不會上傳。GPX 缺高度時，才會下載路線附近的內政部 20 m 地形圖磚來補。</p>
   </details>
 
@@ -265,6 +275,34 @@ details.help a{color:var(--accent);word-break:break-all}
           <p>PDF：所有頁面合成一個 PDF 檔，多頁也只有一個檔案；每頁的 JPG 原樣放進 PDF，不再壓縮。訊息 App 傳圖片時常會壓縮畫質，改傳 PDF 檔，對方打開就是 300 dpi 原圖。</p>
           <p class="hint">地形資料：內政部 20 公尺網格數值地形模型資料；圖磚由 OsmHackTW terrain-rgb 於 2023 年轉製。此開放資料依政府資料開放授權條款（Open Government Data License）進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：<a href="https://data.gov.tw/license" target="_blank" rel="noopener">https://data.gov.tw/license</a></p>
         </details>
+    </section>
+
+    <section class="card" id="loadCard" aria-labelledby="hLoad">
+      <h2 id="hLoad">負荷比較：做功與熱量</h2>
+      <div class="form">
+        <label for="ldBody">體重（kg）<input type="number" id="ldBody" min="10" max="250" step="1" inputmode="decimal" placeholder="50"></label>
+        <label for="ldCmp">對照路線（橘色列與標語）<select id="ldCmp"></select></label>
+      </div>
+      <div class="setrow"><span>各路線背重（kg）</span>
+        <div class="pks" id="ldPacks"></div>
+        <p class="hint">只填第一格＝固定背重；兩格都填＝區間，兩端各算一次；空白＝只算體重。中途換背重：填從圖上第幾 km 起改背多少。名稱用各路線的簡稱；剖面圖卡上的揹負文字在各路線的「調整」。</p>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnLdSave" type="button" disabled data-umami-event="load-export" data-umami-event-as="jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.75M5 7.5l3 3 3-3"/><path d="M2.75 11.5v1.25c0 .7.55 1.25 1.25 1.25h8c.7 0 1.25-.55 1.25-1.25V11.5"/></svg>下載 JPG</button>
+        <span class="picbtns"><button class="btn" id="btnLdShare" type="button" hidden data-umami-event="load-export" data-umami-event-as="jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.75"/><circle cx="4" cy="8" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="m5.5 7.1 5-2.7M5.5 8.9l5 2.7"/></svg>分享圖片</button>
+        <button class="btn" id="btnLdPdf" type="button" disabled data-umami-event="load-export" data-umami-event-as="pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 1.75H4.5A1.75 1.75 0 0 0 2.75 3.5v9a1.75 1.75 0 0 0 1.75 1.75h7a1.75 1.75 0 0 0 1.75-1.75V6z"/><path d="M9 1.75V6h4.25"/><path d="M5.5 9.25h5M5.5 11.75h3.5"/></svg>下載 PDF</button></span>
+        <span class="outinfo" id="ldInfo"></span>
+      </div>
+      <p class="status" id="ldMsg" aria-live="polite"></p>
+      <div class="prev" id="ldPrev"><div class="empty" id="ldEmpty">加入 GPX 後，這裡會出現負荷比較圖。</div><div class="pages" id="ldPages" hidden></div></div>
+      <details class="help"><summary>說明</summary>
+        <p>上坡正功＝（體重＋背重）× 9.81 × 每段上升的高度，只加上坡、下坡不抵銷，單位 kJ。它是把身體和背包抬高所做的功，不是身體消耗的熱量。</p>
+        <p>估計活動熱量用 Minetti 等人（2002）的步行坡度耗能：每公斤每公尺 C(s)＝280.5s⁵ − 58.7s⁴ − 76.8s³ + 51.9s² + 19.6s + 2.5 焦耳，s 是坡度（超過 ±45% 以 ±45% 計），乘上總質量與坡面距離，再除以 4,184 換成大卡；圖上取到 10 大卡。上坡、下坡都算；這是扣掉靜息代謝的行走耗能，背重比照體重計入，沒算低氧、路況、步速與兒童差異。</p>
+        <p>高度用圖卡上那條平滑剖面（每 20 m 一點、前後三點平均），爬升、下降和上方圖卡相同。區間的兩端各算一次，不是誤差範圍；中途換背重的 km 以圖上的距離為準。</p>
+        <p>海拔 3,000 公尺以上的行走距離：平滑剖面在 3,000 m 以上的水平距離，不是停留時間，也不代表高度適應。鏡像（原路折返）的路線標＊，附只走去程的估算。對照路線預設第二條，可在上方改。</p>
+        <p>圖寬 2,480 px（300 dpi），高度隨路線數。分享 PDF：JPG 原樣放進 PDF，傳到訊息 App 不會被壓縮。</p>
+        <p class="hint">出處：Minetti AE 等，J Appl Physiol 2002;93:1039–1046，<a href="https://doi.org/10.1152/japplphysiol.01177.2001" target="_blank" rel="noopener">doi:10.1152/japplphysiol.01177.2001</a></p>
+      </details>
     </section>
     </div>
   </div>
@@ -384,6 +422,30 @@ details.help a{color:var(--accent);word-break:break-all}
     '路線剖面比較 © 2026 shainyhsu': 'Multi-Route Profile Comparison © 2026 shainyhsu',
     '；': '; ', '。': '. ', '、': ', '
   };
+  Object.assign(EN, {   // V24: the load card
+    '負荷比較：做功與熱量': 'Load comparison: work and energy', '體重（kg）': 'Body weight (kg)', '對照路線（橘色列與標語）': 'Comparison route (orange row and headline)', '各路線背重（kg）': 'Pack weight per route (kg)',
+    '只填第一格＝固定背重；兩格都填＝區間，兩端各算一次；空白＝只算體重。中途換背重：填從圖上第幾 km 起改背多少。名稱用各路線的簡稱；剖面圖卡上的揹負文字在各路線的「調整」。': 'First box only = a fixed pack weight; both boxes = a range, worked out at each end; empty = body weight only. To change the pack along the way, enter from which km on the card and how much. Names are each route’s short name; the pack label on the profile card is set in each route’s Adjust.',
+    '加入 GPX 後，這裡會出現負荷比較圖。': 'Add a GPX file and the load card shows here.',
+    '上坡正功＝（體重＋背重）× 9.81 × 每段上升的高度，只加上坡、下坡不抵銷，單位 kJ。它是把身體和背包抬高所做的功，不是身體消耗的熱量。': 'Uphill work = (body weight + pack) × 9.81 × the height gained on each stretch, uphill only, never offset by the downhill, in kJ. It is the work of lifting body and pack, not the energy the body uses.',
+    '估計活動熱量用 Minetti 等人（2002）的步行坡度耗能：每公斤每公尺 C(s)＝280.5s⁵ − 58.7s⁴ − 76.8s³ + 51.9s² + 19.6s + 2.5 焦耳，s 是坡度（超過 ±45% 以 ±45% 計），乘上總質量與坡面距離，再除以 4,184 換成大卡；圖上取到 10 大卡。上坡、下坡都算；這是扣掉靜息代謝的行走耗能，背重比照體重計入，沒算低氧、路況、步速與兒童差異。': 'Estimated walking energy uses the walking cost by grade of Minetti et al. (2002): C(s) = 280.5s⁵ − 58.7s⁴ − 76.8s³ + 51.9s² + 19.6s + 2.5 joules per kg per metre, s being the grade (beyond ±45% taken as ±45%), times the total mass and the slope distance, divided by 4,184 for kcal; the card rounds to 10 kcal. Uphill and downhill both count; it is walking energy net of resting metabolism, pack weight counts like body weight, and thin air, trail conditions, pace and children’s differences are left out.',
+    '高度用圖卡上那條平滑剖面（每 20 m 一點、前後三點平均），爬升、下降和上方圖卡相同。區間的兩端各算一次，不是誤差範圍；中途換背重的 km 以圖上的距離為準。': 'Heights come from the smoothed line on the card (a point every 20 m, averaged with its neighbours), so ascent and descent match the card above. A range is worked out at each end and is not an error margin; the km of a pack change is the distance on the card.',
+    '海拔 3,000 公尺以上的行走距離：平滑剖面在 3,000 m 以上的水平距離，不是停留時間，也不代表高度適應。鏡像（原路折返）的路線標＊，附只走去程的估算。對照路線預設第二條，可在上方改。': 'Distance walked above 3,000 m: the horizontal distance of the smoothed line at 3,000 m or higher, not the time spent there and not a measure of acclimatization. Mirrored (out-and-back) routes are marked *, with a one-way estimate. The comparison route is the second one unless you pick another above.',
+    '圖寬 2,480 px（300 dpi），高度隨路線數。分享 PDF：JPG 原樣放進 PDF，傳到訊息 App 不會被壓縮。': 'The card is 2,480 px wide (300 dpi); its height grows with the routes. Share PDF puts the JPG in a PDF as is, so messaging apps do not compress it.',
+    '出處：Minetti AE 等，J Appl Physiol 2002;93:1039–1046，': 'Source: Minetti AE et al., J Appl Physiol 2002;93:1039–1046, ',
+    '背重': 'Pack', '0 km 起背': 'From 0 km', 'km 起改背': 'km on, carry', '上限': 'max', '移除這段背重': 'Remove this pack change', '中途換背重': 'Change the pack along the way',
+    '負荷比較：依體重與各路線背重，估算上坡正功與行走熱量，另存成一張直式長圖（JPG／PDF）。': 'Load comparison: from body weight and each route’s pack weight, it estimates uphill work and walking energy and saves them as one tall card (JPG/PDF).',
+    '大卡': 'kcal', '負荷比較圖': 'Load card', '{0} × {1} px・{2} dpi': '{0} × {1} px · {2} dpi', '負荷比較': 'Load_comparison', '未填': 'not set',
+    '前 {0} km／{1}，後段／{2}': 'first {0} km: {1}; then {2}', '{0}–{1} km／{2}': '{0}–{1} km: {2}', '{0} km 起／{1}': 'from {0} km: {1}',
+    '{0}條登山路線負荷比較': 'Load comparison of {0} hiking routes', '登山路線負荷估算': 'Hiking route load estimate',
+    '{0}的爬升與長下坡負荷，達到{1}的量': '{0} reaches the climbing and long-descent load of {1}', '{0}與{1}：爬坡正功比較': '{0} vs {1}: uphill work',
+    '背重區間的估算見下表。': 'See the table for the pack-weight ranges.', '相近': 'about the same as', '多約 {0}%': 'about {0}% more than', '少約 {0}%': 'about {0}% less than',
+    '體重 {0} kg': 'Body weight {0} kg', '依各路線揹負計算': 'per-route pack loads', '路線與揹負': 'Route and pack load', '距離 · 累積爬升／下降': 'Distance · total ascent / descent',
+    '上坡正功': 'Uphill work', '估計活動熱量': 'Est. walking energy', '基準': 'Reference', '實走': 'Walked', '規劃': 'Planned', '{0}基準': '{0}: reference',
+    '淺色段為揹負估算區間': 'Light segment: pack-load range', '海拔 3,000 公尺以上的行走距離': 'Distance walked above 3,000 m',
+    '＊{0}：回程以單程航跡鏡像；若只走去程，約 {1} kJ、{2} 大卡。': '*{0}: the way back mirrors the one-way track; one way only, about {1} kJ and {2} kcal.',
+    '＊{0}：回程以單程航跡鏡像。': '*{0}: the way back mirrors the one-way track.', '揹負「未填」的路線只算體重。': 'Routes with the pack load “not set” count body weight only.',
+    '熱量為步行坡度模型估計（Minetti 等人，2002），不含靜息代謝；背重比照體重計入。路線資料來自提供的航跡。': 'Energy is a walking-grade model estimate (Minetti et al., 2002), resting metabolism excluded; pack weight counts like body weight. Route data from the supplied tracks.'
+  });
   var LANG = (function () {
     var nav = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
     try { var v = localStorage.getItem('rpc.lang') || localStorage.getItem('ctp.lang'); return v === 'en' || v === 'zh' ? v : nav; } catch (e) { return nav; }
@@ -599,8 +661,8 @@ details.help a{color:var(--accent);word-break:break-all}
     return '#333333';
   }
   var ROUTES = [], SEQ = 1;
-  var S = { title: '', sub: '', note: '', ori: 'p' };
-  function defOpts() { return { rev: false, mir: false, dej: true, from: null, to: null, real: null, startName: '', endName: '', ptNames: {}, ptShow: {}, short: '', dash: 'auto', loadType: 'none', loadText: '', inTable: null, note: '', off: false }; }
+  var S = { title: '', sub: '', note: '', ori: 'p', body: '50' };   // V24: body = body weight for the load card, kg
+  function defOpts() { return { rev: false, mir: false, dej: true, from: null, to: null, real: null, startName: '', endName: '', ptNames: {}, ptShow: {}, short: '', dash: 'auto', loadType: 'none', loadText: '', inTable: null, note: '', off: false, pack: [], cmp: false }; }   // V24: pack = [{ at, lo, hi }] for the load card; cmp = its comparison route
   function mainR() { return ROUTES[0] || null; }
   function shown() {   // the routes drawn on the card: the main route plus the next ticked ones, 10 in all
     var out = [];
@@ -782,6 +844,95 @@ details.help a{color:var(--accent);word-break:break-all}
              net: Zs[Zs.length - 1] - Zs[0], steep: steep, steepD: steepD, cls: cls, ckm: ckm, km20: km20, km20d: km20d, mid: mid, startName: startName, endName: endName, scaled: r.o.real > 0,
              s300u: st3[0], s300d: st3[1], s1000u: st10[0], s1000d: st10[1], maxAt: maxAt, maxQ: maxQ, maxDup: maxDup,
              maxShow: (has(r.o.ptShow, 'max') ? !!r.o.ptShow.max : isMain) && !maxDup, maxName: has(r.o.ptNames, 'max') && r.o.ptNames.max ? r.o.ptNames.max : _t('最高點') };
+  }
+
+  // ================= load (V24): uphill work and walking energy, on the same smoothed line the card draws =================
+  var GRAV = 9.81, J_KCAL = 4184, HIGH_M = 3000;
+  function bodyKg() { var v = num(S.body); return v !== null && v >= 10 && v <= 250 ? v : 50; }   // body weight; empty or out of range: 50 kg
+  function packSegs(r, L) {   // r.o.pack → pieces of the drawn line [{ a, b (m), lo, hi (kg) }]: the first from 0 km, each later one from its own km
+    var list = Array.isArray(r.o.pack) ? r.o.pack : [], out = [], set = false;
+    list.forEach(function (s, i) {
+      if (!s) return;
+      var at = i ? num(s.at) : 0, lo = num(s.lo), hi = num(s.hi);
+      if (lo !== null || hi !== null) set = true;
+      if (i && !(at > 0 && at * 1000 < L)) return;   // a later piece needs a km inside the line
+      if (lo === null || lo < 0) lo = hi !== null && hi > 0 ? hi : 0;
+      if (hi === null || hi < lo) hi = lo;
+      out.push({ a: i ? at * 1000 : 0, lo: lo, hi: hi });
+    });
+    if (!out.length || out[0].a > 0) out.unshift({ a: 0, lo: 0, hi: 0 });
+    out.sort(function (p, q) { return p.a - q.a; });
+    out = out.filter(function (p, i, all) { return !i || p.a > all[i - 1].a; });
+    out.forEach(function (p, i) { p.b = i < out.length - 1 ? out[i + 1].a : L; });
+    return { segs: out, set: set };
+  }
+  function effortOf(p, segs, body) {   // W = Σ m·g·max(dz, 0) in kJ; E = Σ m·C(s)·slope distance / 4,184 in kcal, C = Minetti et al. 2002 (net of rest), s held to ±0.45
+    var X = p.x, Z = p.z, n = X.length, w = [0, 0], e = [0, 0];
+    segs.forEach(function (sg) {
+      var xs = [sg.a], zs = [zAt(X, Z, sg.a)], up = 0, c = 0, i;
+      for (i = 0; i < n; i++) if (X[i] > sg.a && X[i] < sg.b) { xs.push(X[i]); zs.push(Z[i]); }
+      xs.push(sg.b); zs.push(zAt(X, Z, sg.b));
+      for (i = 1; i < xs.length; i++) {
+        var dx = xs[i] - xs[i - 1], dz = zs[i] - zs[i - 1], s;
+        if (!(dx > 0)) continue;
+        if (dz > 0) up += dz;
+        s = clamp(dz / dx, -0.45, 0.45);
+        c += (((((280.5 * s - 58.7) * s - 76.8) * s + 51.9) * s + 19.6) * s + 2.5) * Math.sqrt(dx * dx + dz * dz);
+      }
+      w[0] += (body + sg.lo) * GRAV * up / 1000; w[1] += (body + sg.hi) * GRAV * up / 1000;
+      e[0] += (body + sg.lo) * c / J_KCAL; e[1] += (body + sg.hi) * c / J_KCAL;
+    });
+    return { w: w, e: e };
+  }
+  function highKm(p) {   // distance on the smoothed line at or above 3,000 m, in km
+    var X = p.x, Z = p.z, d = 0;
+    for (var i = 1; i < X.length; i++) {
+      var lo = Math.min(Z[i - 1], Z[i]), hi = Math.max(Z[i - 1], Z[i]);
+      d += (X[i] - X[i - 1]) * (lo >= HIGH_M ? 1 : hi <= HIGH_M ? 0 : (hi - HIGH_M) / (hi - lo));
+    }
+    return d / 1000;
+  }
+  function oneWayOf(r) {   // a mirrored line as one way only, for the footnote
+    var p = prof({ pts: r.pts, recorded: r.recorded, wpts: r.wpts, name: r.name, o: Object.assign({}, r.o, { mir: false }) });
+    return p && !p.err ? p : null;
+  }
+  function cmpOf(list) { return list.filter(function (r, i) { return i > 0 && r.o.cmp; })[0] || list[1] || null; }   // the comparison route: the one picked, else the second
+  function loadData() {
+    var list = shown().filter(function (r) { return r.p && !r.p.err; }), M = mainR();
+    if (!M || list[0] !== M) return null;
+    var body = bodyKg(), C = cmpOf(list);
+    var rows = list.map(function (r) {
+      var ps = packSegs(r, r.p.len), ef = effortOf(r.p, ps.segs, body), one = null, q;
+      if (r.o.mir && ps.segs.length === 1 && r.o.from === null && r.o.to === null && !(r.o.real > 0) && (q = oneWayOf(r))) one = effortOf(q, packSegs(r, q.len).segs, body);
+      return { r: r, name: shortOf(r), segs: ps.segs, set: ps.set, w: ef.w, e: ef.e, km: r.p.len / 1000, up: r.p.up, dn: r.p.dn, high: highKm(r.p),
+               main: r === M, cmp: r === C, rec: !!r.recorded, mir: !!r.o.mir, one: one };
+    });
+    return { body: body, rows: rows, M: rows[0], C: C ? rows[list.indexOf(C)] : null };
+  }
+  function kgTxt(v) { return String(Math.round(v * 10) / 10); }
+  function kgRange(s) { return (s.lo === s.hi ? kgTxt(s.lo) : kgTxt(s.lo) + '–' + kgTxt(s.hi)) + ' kg'; }
+  function packLabel(row) {
+    var g = row.segs;
+    if (!row.set) return _t('未填');
+    return (g.length === 1 ? kgRange(g[0]) : g.length === 2 ? _f('前 {0} km／{1}，後段／{2}', fmtKm(g[1].a / 1000), kgRange(g[0]), kgRange(g[1])) : g.map(function (s, i) { return i < g.length - 1 ? _f('{0}–{1} km／{2}', fmtKm(s.a / 1000), fmtKm(s.b / 1000), kgRange(s)) : _f('{0} km 起／{1}', fmtKm(s.a / 1000), kgRange(s)); }).join(LANG === 'en' ? '; ' : '，')).replace(/(\d) (kg|km)/g, '$1\u00a0$2');   // keep each number with its unit on the card
+  }
+  function kjTxt(v) { return nf(v); }
+  function kcalTxt(v) { return nf(Math.round(v / 10) * 10); }   // energy to the nearest 10 kcal: an estimate
+  function rangeTxt(a, f) { var x = f(a[0]), y = f(a[1]); return x === y ? x : x + '–' + y; }
+  function loadTitle(L) {
+    var N = L.rows.length, CN = ['', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十'];
+    return N > 1 ? _f('{0}條登山路線負荷比較', LANG === 'en' ? N : CN[N] || N) : _t('登山路線負荷估算');
+  }
+  function loadCallout(L) {   // the headline over the table: the comparison route against the main one
+    var M = L.M, C = L.C; if (!C || !(M.w[0] > 0)) return null;
+    var single = M.w[0] === M.w[1] && C.w[0] === C.w[1], d = C.w[0] / M.w[0] - 1, pct = Math.round(Math.abs(d) * 100);
+    var h = single && d >= 0 && C.dn >= M.dn ? _f('{0}的爬升與長下坡負荷，達到{1}的量', C.name, M.name) : _f('{0}與{1}：爬坡正功比較', C.name, M.name);
+    if (!single) return { h: h, p: [{ t: _t('背重區間的估算見下表。'), b: false }] };
+    var res = pct === 0 ? _t('相近') : _f(d > 0 ? '多約 {0}%' : '少約 {0}%', pct), plain = M.segs.length === 1 && C.segs.length === 1 && M.set && C.set;
+    if (LANG === 'en') return { h: h, p: plain ? [{ t: 'Carrying ' + packLabel(C) + ' on ' + C.name + ', uphill work is ', b: false }, { t: res, b: true }, { t: ' ' + M.name + ' with ' + packLabel(M) + '.', b: false }]
+                                              : [{ t: 'Uphill work: ' + C.name + ' (pack load ' + packLabel(C) + ') is ', b: false }, { t: res, b: true }, { t: ' ' + M.name + ' (pack load ' + packLabel(M) + ').', b: false }] };
+    return { h: h, p: plain ? [{ t: _f('背 {0} 走{1}，上坡正功比{2}背 {3} ', packLabel(C), C.name, M.name, packLabel(M)), b: false }, { t: res, b: true }, { t: '。', b: false }]
+                            : [{ t: _f('上坡正功：{0}（揹負 {1}）比{2}（揹負 {3}）', C.name, packLabel(C), M.name, packLabel(M)), b: false }, { t: res, b: true }, { t: '。', b: false }] };
   }
 
   // ================= the card: A4 pages laid out in pt, painted at any scale =================
@@ -1296,6 +1447,182 @@ details.help a{color:var(--accent);word-break:break-all}
     };
   }
 
+  // ================= the load card (V24): one tall page, laid out in 528 px and painted at the A4 width =================
+  var CONTOURS = 'M60 173 C110 132 118 88 175 55 S227 14 278 7 M70 178 C118 138 130 93 183 63 S234 20 284 17 M81 181 C131 147 141 103 191 72 S243 31 292 25 M92 186 C145 155 153 112 201 83 S252 41 295 37 M107 185 C155 162 162 125 211 94 S262 58 304 46 M121 186 C165 167 175 134 222 106 S270 66 312 58 M137 188 C182 172 192 145 233 120 S284 76 317 69 M157 186 C194 177 203 155 247 131 S296 86 326 83 M174 188 C210 178 219 167 257 143 S305 101 329 97 M190 187 C224 183 234 175 269 154 S315 116 340 108';
+  function buildLoadDoc(L) {
+    var DW = 528, SCL = A4.p[0] / DW, en = LANG === 'en', rows = L.rows, M = L.M, C = L.C, ops = [], y = 0;
+    var mc = document.createElement('canvas').getContext('2d');
+    function F(w, s) { return w + ' ' + s + 'px ' + fUI(); }
+    function tw(t, f) { mc.font = f; return mc.measureText(t).width; }
+    function toks(s) { return String(s).match(/[⺀-鿿豈-﫿＀-￯　-〿]|[^ \t\n⺀-鿿豈-﫿＀-￯　-〿]+|[ \t\n]+/g) || []; }   // a no-break space keeps a number with its unit
+    function wrap(runs, maxW, fontOf) {   // runs [{ t, b }] → lines of [{ t, b, x }], breaking between CJK characters and at spaces
+      var lines = [[]], x = 0;
+      runs.forEach(function (rn) {
+        toks(rn.t).forEach(function (t) {
+          var sp = /^[ \t\n]+$/.test(t), w = tw(t, fontOf(rn.b));
+          if (!sp && x > 0 && x + w > maxW && !/^[，。、；：）」』！？,.;:)%]/.test(t)) { lines.push([]); x = 0; }
+          if (sp && x === 0) return;
+          lines[lines.length - 1].push({ t: t, b: rn.b, x: x }); x += w;
+        });
+      });
+      return lines;
+    }
+    function fit(t, f, maxW) { t = String(t); if (tw(t, f) <= maxW) return t; while (t.length > 1 && tw(t + '…', f) > maxW) t = t.slice(0, -1); return t + '…'; }
+    function rr(g, x, yy, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); g.beginPath(); g.moveTo(x + r, yy); g.arcTo(x + w, yy, x + w, yy + h, r); g.arcTo(x + w, yy + h, x, yy + h, r); g.arcTo(x, yy + h, x, yy, r); g.arcTo(x, yy, x + w, yy, r); g.closePath(); }
+    function txt(g, t, x, yy, f, col, al, base) { g.font = f; g.fillStyle = col; g.textAlign = al || 'left'; g.textBaseline = base || 'middle'; g.fillText(t, x, yy); }
+    function box(g, x, yy, w, h, bg, edge) { rr(g, x, yy, w, h, 11); g.fillStyle = bg; g.fill(); rr(g, x + 0.5, yy + 0.5, w - 1, h - 1, 10.5); g.strokeStyle = edge; g.lineWidth = 1; g.stroke(); }
+    var CL = { main: { bg: '#edf5ee', acc: '#075846', fill: '#087059', rng: '#9bc6b0', pill: '#dceee0' },
+               cmp: { bg: '#fff2e9', acc: '#963722', fill: '#b3492d', rng: '#e6ad98', pill: '#f7e1d3' },
+               other: { bg: '', acc: '#547169', fill: '#7b9a90', rng: '#b6c9c0', pill: '' } };
+    function clOf(q) { return q.main ? CL.main : q.cmp ? CL.cmp : CL.other; }
+
+    // the head: kicker, title, body weight
+    var fK = F(700, 11), fH = F(900, 37), kSp = 11 * 0.19, kick = M.name + (C ? ' × ' + C.name : ''), kw = function (t) { return tw(t, fK) + kSp * t.length; };
+    if (kw(kick) > 436) { while (kick.length > 1 && kw(kick + '…') > 436) kick = kick.slice(0, -1); kick += '…'; }
+    var hl = wrap([{ t: loadTitle(L), b: true }], 472, function () { return fH; });
+    var subA = _f('體重 {0} kg', kgTxt(L.body)), subB = (en ? '   |   ' : '　｜　') + _t('依各路線揹負計算'), HH = 29 + 16 + 8 + hl.length * 45.9 + 10 + 19 + 25;
+    ops.push(function (g) {
+      g.save(); g.translate(DW, 5); g.scale(1, (HH - 5) / DW);   // the CSS ellipse at the top right corner
+      var gr = g.createRadialGradient(0, 0, 0, 0, 0, DW * Math.SQRT2); gr.addColorStop(0, '#245442'); gr.addColorStop(0.62, '#142f28'); gr.addColorStop(1, '#142f28');
+      g.fillStyle = gr; g.fillRect(-DW, 0, DW, DW); g.restore();
+      g.fillStyle = '#97ba82'; g.fillRect(0, 0, DW, 5);
+      if (typeof Path2D === 'function') {   // contour lines over the right half
+        try {
+          var bw = DW / 2, bh = HH - 5, s = Math.max(bw / 280, bh / 170), path = new Path2D(CONTOURS);
+          g.save(); g.beginPath(); g.rect(DW - bw, 5, bw, bh); g.clip(); g.translate(DW - 280 * s, 5 + (bh - 170 * s) / 2); g.scale(s, s);
+          g.globalAlpha = 0.26; g.strokeStyle = '#b9d1a5'; g.lineWidth = 0.9; g.stroke(path); g.restore();
+        } catch (e) { /* no path data here: no contour lines */ }
+      }
+      g.fillStyle = '#9bbc83'; g.fillRect(28, 36.5, 26, 1);
+      var kx = 64; g.font = fK; g.fillStyle = '#c7dcba'; g.textAlign = 'left'; g.textBaseline = 'middle';
+      Array.from(kick).forEach(function (ch) { g.fillText(ch, kx, 37); kx += g.measureText(ch).width + kSp; });
+      hl.forEach(function (ln, i) { ln.forEach(function (k) { txt(g, k.t, 28 + k.x, 53 + i * 45.9 + 23, fH, '#faf9ee'); }); });
+      var sy = 53 + hl.length * 45.9 + 10 + 9.5, fA = F(700, 13), fB = F(500, 13);
+      txt(g, subA, 28, sy, fA, '#fef9ed'); txt(g, subB, 28 + tw(subA, fA), sy, fB, '#ebf1df');
+    });
+    y = HH + 18;
+
+    // the callout: the comparison route against the main one
+    var co = loadCallout(L);
+    if (co) {
+      var fC1 = F(800, 15), fC2 = function (b) { return F(b ? 700 : 400, 12.3); };
+      var l1 = wrap([{ t: co.h, b: true }], 444, function () { return fC1; }), l2 = wrap(co.p, 444, fC2), ch = 1 + 13 + l1.length * 20.25 + 4 + l2.length * 18.45 + 12 + 1, cy = y;
+      ops.push(function (g) {
+        box(g, 26, cy, 476, ch, '#edf2e7', '#d8e0d1');
+        l1.forEach(function (ln, i) { ln.forEach(function (k) { txt(g, k.t, 42 + k.x, cy + 14 + i * 20.25 + 10.1, fC1, '#172b25'); }); });
+        var py = cy + 14 + l1.length * 20.25 + 4;
+        l2.forEach(function (ln, i) { ln.forEach(function (k) { txt(g, k.t, 42 + k.x, py + i * 18.45 + 9.2, fC2(k.b), k.b ? '#a63c24' : '#3f5047'); }); });
+      });
+      y += ch + 16;
+    }
+
+    // the table: one row a route, two bars each
+    var X1 = 40, W1 = 198.3, XM = [250.3, 375.1], WM = 112.8, HD = 52.1, chartY = y;
+    var cap = [Math.max.apply(null, rows.map(function (q) { return q.w[1]; })) * 1.1 || 1, Math.max.apply(null, rows.map(function (q) { return q.e[1]; })) * 1.1 || 1];
+    var anyRange = rows.some(function (q) { return kjTxt(q.w[0]) !== kjTxt(q.w[1]) || kcalTxt(q.e[0]) !== kcalTxt(q.e[1]); });
+    var fName = F(800, 15), fGeo = F(400, 11.3), fPack = function (b) { return F(b ? 600 : 400, 10.9); }, fPill = F(700, 9.5), fMark = F(400, 11);
+    var RL = rows.map(function (q) {
+      var pill = q.main ? _t('基準') : q.cmp ? _t(q.rec ? '實走' : '規劃') : '', pw = pill ? tw(pill, fPill) + 8 : 0, mk = q.mir ? '＊' : '', mw = mk ? tw(mk, fMark) : 0;
+      var pk = wrap([{ t: _t('揹負') + ' ', b: false }, { t: packLabel(q), b: true }], W1, fPack);
+      return { q: q, pill: pill, pw: pw, mk: mk, nm: fit(q.name, fName, W1 - (pw ? pw + 5 : 0) - (mw ? mw + 5 : 0)), pk: pk, h: 1 + 8 + 19.2 + 3 + 15.5 + 2 + pk.length * 14.93 + 9 };
+    });
+    var legY = chartY + 1 + HD + RL.reduce(function (s, o) { return s + o.h; }, 0), chartH = legY - chartY + 33 + 1;
+    ops.push(function (g) {
+      g.save(); rr(g, 26, chartY, 476, chartH, 11); g.fillStyle = '#fffef9'; g.fill(); g.clip();
+      g.fillStyle = '#e5ebe1'; g.fillRect(26, chartY, 476, 1 + HD);
+      var hy = chartY + 1 + 9 + 9.4, uy = chartY + 1 + 9 + 18.8 + 1 + 6.6, fT = F(800, 13), fU = F(600, 10.5);
+      [[X1, W1, '路線與揹負', '距離 · 累積爬升／下降'], [XM[0], WM, '上坡正功', 'kJ'], [XM[1], WM, '估計活動熱量', '大卡']].forEach(function (c) {
+        var a = _t(c[2]), b = _t(c[3]), wa = tw(a, fT), wb = tw(b, fU);
+        txt(g, a, c[0], hy, wa > c[1] ? F(800, 13 * c[1] / wa) : fT, '#2e493c'); txt(g, b, c[0], uy, wb > c[1] ? F(600, 10.5 * c[1] / wb) : fU, '#456256');
+      });
+      var ry = chartY + 1 + HD;
+      RL.forEach(function (o) {
+        var q = o.q, cl = clOf(q);
+        if (cl.bg) { g.fillStyle = cl.bg; g.fillRect(26, ry, 476, o.h); }
+        g.fillStyle = '#e5e5db'; g.fillRect(26, ry, 476, 1);
+        var ny = ry + 1 + 8 + 9.6, nx = X1 + tw(o.nm, fName) + 5;
+        txt(g, o.nm, X1, ny, fName, '#172b25');
+        if (o.pill) { rr(g, nx, ny - 7.2, o.pw, 14.4, 4); g.fillStyle = cl.pill; g.fill(); txt(g, o.pill, nx + 4, ny, fPill, cl.acc); nx += o.pw + 5; }
+        if (o.mk) txt(g, o.mk, nx, ny, fMark, '#5a6d62');
+        var gy = ry + 1 + 8 + 19.2 + 3 + 7.75, t1 = (Math.round(q.km * 10) / 10).toFixed(1) + ' km', gx = X1 + tw(t1, fGeo) + 6;
+        txt(g, t1, X1, gy, fGeo, '#3e544a'); g.fillStyle = '#bdc9bf'; g.fillRect(gx, gy - 4.5, 1, 9);
+        txt(g, '↑' + nf(q.up) + ' ↓' + nf(q.dn) + ' m', gx + 7, gy, fGeo, '#3e544a');
+        var py = ry + 1 + 8 + 19.2 + 3 + 15.5 + 2;
+        o.pk.forEach(function (ln, i) { ln.forEach(function (k) { txt(g, k.t, X1 + k.x, py + i * 14.93 + 7.5, fPack(k.b), k.b ? '#243f33' : '#3e544a'); }); });
+        var vt = ry + 1 + 8 + (o.h - 18 - 33.2) / 2;
+        [[q.w, M.w[0], kjTxt], [q.e, M.e[0], kcalTxt]].forEach(function (m, j) {
+          var X = XM[j], vs = rangeTxt(m[0], m[2]), f = F(800, 17.4), w0 = tw(vs, f), ry2 = vt + 26.2;
+          if (w0 > WM) f = F(800, 17.4 * WM / w0);
+          txt(g, vs, X, vt + 10.6, f, q.main || q.cmp ? cl.acc : '#172b25');
+          rr(g, X, ry2, WM, 7, 3.5); g.fillStyle = '#e5ebe2'; g.fill();
+          var hi = WM * Math.min(1, m[0][1] / cap[j]), lo = WM * Math.min(1, m[0][0] / cap[j]), rf = X + WM * Math.min(1, m[1] / cap[j]);
+          if (hi > 0) { rr(g, X, ry2, hi, 7, 3.5); g.fillStyle = cl.rng; g.fill(); }
+          if (lo > 0) { rr(g, X, ry2, lo, 7, 3.5); g.fillStyle = cl.fill; g.fill(); }
+          g.save(); g.globalAlpha = 0.85; g.strokeStyle = '#253f35'; g.lineWidth = 1; g.setLineDash([2.4, 1.6]); g.beginPath(); g.moveTo(rf + 0.5, ry2 - 2); g.lineTo(rf + 0.5, ry2 + 9); g.stroke(); g.restore();
+        });
+        ry += o.h;
+      });
+      g.fillStyle = '#e5e5db'; g.fillRect(26, legY, 476, 1);
+      var ly = legY + 1 + 8 + 7.6, fL = F(400, 10.7), lx = X1, t2 = fit(_f('{0}基準', M.name), fL, anyRange ? 200 : 440);
+      g.save(); g.strokeStyle = '#253f35'; g.lineWidth = 1; g.setLineDash([2.4, 1.6]); g.beginPath(); g.moveTo(lx + 0.5, ly - 5); g.lineTo(lx + 0.5, ly + 5); g.stroke(); g.restore();
+      txt(g, t2, lx + 6, ly, fL, '#41584e'); lx += 6 + tw(t2, fL) + 12;
+      if (anyRange) {
+        rr(g, lx, ly - 2.5, 15, 5, 2.5); g.fillStyle = '#b6c9c0'; g.fill(); rr(g, lx, ly - 2.5, 6.75, 5, 2.5); g.fillStyle = '#7b9a90'; g.fill();
+        txt(g, _t('淺色段為揹負估算區間'), lx + 20, ly, fL, '#41584e');
+      }
+      g.restore();
+      rr(g, 26.5, chartY + 0.5, 475, chartH - 1, 10.5); g.strokeStyle = '#dfe0d4'; g.lineWidth = 1; g.stroke();
+    });
+    y += chartH;
+
+    // distance walked above 3,000 m, for the routes that go there
+    var AR = rows.filter(function (q) { return q.high >= 0.05; });
+    if (AR.length) {
+      y += 16;
+      var ay = y, fAL = F(600, 11.5), lw = Math.min(170, Math.max(80, Math.max.apply(null, AR.map(function (q) { return tw(q.name, fAL); })) + 2));
+      var hcap = Math.max.apply(null, AR.map(function (q) { return q.high; })) * 1.1, ah = 1 + 12 + 20.25 + 7 + AR.length * 28.1 + 11 + 1;
+      ops.push(function (g) {
+        box(g, 26, ay, 476, ah, '#e9eee4', '#d6e1d5');
+        txt(g, _t('海拔 3,000 公尺以上的行走距離'), 41, ay + 13 + 10.1, F(800, 15), '#172b25');
+        var ty = ay + 13 + 20.25 + 7, rx = 41 + lw + 8, rw = 446 - lw - 57 - 16;
+        AR.forEach(function (q, i) {
+          var col = q.main ? '#075846' : q.cmp ? '#963722' : '#41584e', cy2 = ty + i * 28.1 + 14.05, fu = F(600, 10), uw = tw(' km', fu);
+          txt(g, fit(q.name, fAL, lw), 41, cy2, fAL, col);
+          rr(g, rx, cy2 - 4, rw, 8, 4); g.fillStyle = '#dae3d7'; g.fill();
+          rr(g, rx, cy2 - 4, rw * Math.min(1, q.high / hcap), 8, 4); g.fillStyle = q.main ? '#087059' : q.cmp ? '#b3492d' : '#7b9a90'; g.fill();
+          txt(g, ' km', 487, cy2 + 6, fu, col, 'right', 'alphabetic'); txt(g, (Math.round(q.high * 10) / 10).toFixed(1), 487 - uw, cy2 + 6, F(800, 17), col, 'right', 'alphabetic');
+        });
+      });
+      y += ah;
+    }
+
+    // footnotes, then the tool and the case, as on the A4 card
+    var notes = [], fF = F(400, 10.6), CS = window.__savekit && window.__savekit.stamp ? window.__savekit.stamp() : null;
+    rows.forEach(function (q) { if (q.mir) notes.push(q.one ? _f('＊{0}：回程以單程航跡鏡像；若只走去程，約 {1} kJ、{2} 大卡。', q.name, rangeTxt(q.one.w, kjTxt), rangeTxt(q.one.e, kcalTxt)) : _f('＊{0}：回程以單程航跡鏡像。', q.name)); });
+    if (rows.some(function (q) { return !q.set; })) notes.push(_t('揹負「未填」的路線只算體重。'));
+    notes.push(_t('熱量為步行坡度模型估計（Minetti 等人，2002），不含靜息代謝；背重比照體重計入。路線資料來自提供的航跡。'));
+    var site = _t('路線剖面比較 © 2026 shainyhsu') + (CS ? '｜' + CS.label : '');
+    if (CS && !CS.mod && tw(site + '  ' + CS.url, F(400, 9.6)) <= 476) site += '  ' + CS.url;
+    var FL = notes.map(function (t) { return wrap([{ t: t, b: false }], 476, function () { return fF; }); }), fy = y + 12;
+    ops.push(function (g) {
+      var yy = fy;
+      FL.forEach(function (ls, i) { if (i) yy += 2; ls.forEach(function (ln) { ln.forEach(function (k) { txt(g, k.t, 26 + k.x, yy + 8.6, fF, '#41544b'); }); yy += 17.17; }); });
+      txt(g, site, 26, yy + 2 + 8, F(400, 9.6), '#6b7a72');
+    });
+    y = fy + FL.reduce(function (s, ls, i) { return s + (i ? 2 : 0) + ls.length * 17.17; }, 0) + 2 + 16 + 19;
+    var H = y;
+    return {
+      W: DW * SCL, H: H * SCL, n: 1,
+      paint: function (cv, i, k) {
+        var s = k * SCL; cv.width = Math.round(DW * s); cv.height = Math.round(H * s);
+        var g = cv.getContext('2d'); g.setTransform(s, 0, 0, s, 0, 0);
+        g.fillStyle = '#f4f3e9'; g.fillRect(0, 0, DW, H);
+        ops.forEach(function (f) { g.save(); f(g); g.restore(); });
+        return cv;
+      }
+    };
+  }
+
   // ================= page: routes list =================
   var OPEN = {};
   function colorMem() { try { return JSON.parse(lsGet('rpc.colors') || '{}') || {}; } catch (e) { return {}; } }
@@ -1366,7 +1693,7 @@ details.help a{color:var(--accent);word-break:break-all}
   function fmtKm(v) { return v === null || v === undefined || v === '' ? '' : String(Math.round(v * 100) / 100); }
   function renderList() {
     var box = $('rts'), M = mainR(), th = PAL;
-    if (!ROUTES.length) { box.replaceChildren(); return; }
+    if (!ROUTES.length) { box.replaceChildren(); renderPacks(); return; }
     fixColors();
     box.innerHTML = ROUTES.map(function (r, ri) {
       var b = base(r), isM = r === M;
@@ -1415,6 +1742,7 @@ details.help a{color:var(--accent);word-break:break-all}
       function pick(v, end) { if (v === null) return end ? 'e' : 's'; var w = b.wp.filter(function (q) { return Math.abs(q.d - v * 1000) < 15; })[0]; return w ? w.id : ''; }
       fs.value = pick(r.o.from, false); ts.value = pick(r.o.to, true);
     });
+    renderPacks();   // V24
   }
   function updateMeta() {
     ROUTES.forEach(function (r) { var el = document.querySelector('.rt[data-id="' + r.id + '"] .rt-meta'); if (el) el.innerHTML = metaHtml(r); });
@@ -1543,6 +1871,7 @@ details.help a{color:var(--accent);word-break:break-all}
              title: S.title || M.name, sub: S.sub, note: S.note };
   }
   function drawPreview() {
+    drawLoad();   // V24
     var D = cardData(), box = $('pages'), em = $('prevEmpty');
     $('btnSave').disabled = !D; $('btnShare').disabled = !D;
     $('btnPdf').disabled = !D; $('btnPdf').lastChild.nodeValue = _t(canSharePdf() ? '分享 PDF' : '下載 PDF');   // V22
@@ -1557,6 +1886,55 @@ details.help a{color:var(--accent);word-break:break-all}
     var w = Math.round(doc.W * PT2PX), h = Math.round(doc.H * PT2PX);
     $('outInfo').textContent = _f(S.ori === 'p' ? 'A4 直式・{0} 頁・{1} × {2} px・300 dpi' : 'A4 橫式・{0} 頁・{1} × {2} px・300 dpi', LANG === 'en' ? (doc.n === 1 ? '1 page' : doc.n + ' pages') : doc.n, nf(w), nf(h));
     $('btnSave').lastChild.nodeValue = doc.n > 1 ? _f('下載 JPG（{0} 頁）', doc.n) : _t('下載 JPG');
+  }
+
+  // ================= page: the load card (V24) =================
+  function renderPacks() {   // one row a charted route: its pack weight, a range when the second box is filled, changes along the way
+    var list = shown(), C = cmpOf(list.filter(function (r) { return r.p && !r.p.err; })), sel = $('ldCmp');
+    sel.innerHTML = list.slice(1).map(function (r) { return '<option value="' + r.id + '"' + (r === C ? ' selected' : '') + '>' + esc(shortOf(r)) + '</option>'; }).join('');
+    sel.disabled = list.length < 2;
+    function v(x) { return x === null || x === undefined ? '' : esc(String(x)); }
+    $('ldPacks').innerHTML = list.map(function (r) {
+      var P = Array.isArray(r.o.pack) && r.o.pack.length ? r.o.pack : [{}], many = P.length > 1;
+      return '<div class="pk" data-id="' + r.id + '"><div class="pk-h">' + lineTile(r, r === mainR(), 'rt-sw') + '<b class="pk-n">' + esc(shortOf(r)) + '</b><span class="pk-v"></span></div>' +
+        P.map(function (s, j) {
+          return '<div class="inline" data-j="' + j + '">' + (j ? '<input type="number" data-f="at" step="0.1" min="0" inputmode="decimal" value="' + v(s.at) + '" aria-label="km"> ' + esc(_t('km 起改背')) : '<span class="pk-l">' + esc(_t(many ? '0 km 起背' : '背重')) + '</span>') +
+            ' <input type="number" data-f="lo" step="0.5" min="0" inputmode="decimal" value="' + v(s.lo) + '" aria-label="' + esc(_t('背重')) + '"> – <input type="number" data-f="hi" step="0.5" min="0" inputmode="decimal" value="' + v(s.hi) + '" placeholder="' + esc(_t('上限')) + '" aria-label="' + esc(_t('上限')) + '"> kg' +
+            (j ? ' <button type="button" class="iconbtn" data-act="pkdel" aria-label="' + esc(_t('移除這段背重')) + '" title="' + esc(_t('移除這段背重')) + '">' + TRASH + '</button>' : '') +
+            (j === P.length - 1 ? ' <button type="button" class="btn ghost" data-act="pkadd">＋ ' + esc(_t('中途換背重')) + '</button>' : '') + '</div>';
+        }).join('') + '</div>';
+    }).join('');
+  }
+  function loadScale(doc) { var k = PT2PX, a = doc.W * doc.H * k * k; return a > 16e6 ? k * Math.sqrt(16e6 / a) : k; }   // 300 dpi, unless the picture would pass 16 megapixels (the iPhone canvas limit)
+  function drawLoad() {   // the preview, the numbers in the pack table, the buttons
+    var L = null; try { L = loadData(); } catch (e) { L = null; }
+    var box = $('ldPages'), em = $('ldEmpty');
+    $('btnLdSave').disabled = !L; $('btnLdShare').disabled = !L; $('btnLdPdf').disabled = !L;
+    $('btnLdPdf').lastChild.nodeValue = _t(canSharePdf() ? '分享 PDF' : '下載 PDF');
+    Array.prototype.forEach.call(document.querySelectorAll('#ldPacks .pk'), function (el) {
+      var id = +el.getAttribute('data-id'), r = ROUTES.filter(function (q) { return q.id === id; })[0], row = L && L.rows.filter(function (q) { return q.r.id === id; })[0];
+      if (r) el.querySelector('.pk-n').textContent = shortOf(r);
+      el.querySelector('.pk-v').textContent = row ? rangeTxt(row.w, kjTxt) + ' kJ · ' + rangeTxt(row.e, kcalTxt) + ' ' + _t('大卡') : '—';
+    });
+    if (!L) { box.replaceChildren(); box.hidden = true; em.hidden = false; $('ldInfo').textContent = ''; return; }
+    var doc = buildLoadDoc(L), dpr = Math.min(2, window.devicePixelRatio || 1), wcss = Math.min(440, Math.max(240, $('ldPrev').clientWidth - 6 || 360));
+    var cv = box.firstChild || box.appendChild(document.createElement('canvas'));
+    doc.paint(cv, 0, wcss * dpr / doc.W); cv.style.width = wcss + 'px'; cv.setAttribute('aria-label', _t('負荷比較圖'));
+    box.hidden = false; em.hidden = true;
+    var k = loadScale(doc);
+    $('ldInfo').textContent = _f('{0} × {1} px・{2} dpi', nf(doc.W * k), nf(doc.H * k), Math.round(k * 72));
+  }
+  var drawLoadSoon = debounce(drawLoad, 80);
+  function loadFileName(ext) {
+    var t = String(S.title || (mainR() && mainR().name) || 'route').replace(/[\\/:*?"<>|\s]+/g, '_').replace(/_+/g, '_').slice(0, 60);
+    return _t('路線剖面比較').replace(/\s+/g, '_') + '_' + _t('負荷比較') + '_' + t + ext;
+  }
+  function makeLoadJpg() {   // the load card as one JPG: 2,480 px wide, 300 dpi
+    var L = loadData(); if (!L) return Promise.reject(new Error('no data'));
+    var doc = buildLoadDoc(L), k = loadScale(doc), cv = doc.paint(document.createElement('canvas'), 0, k), title = loadTitle(L);
+    return new Promise(function (ok, no) { cv.toBlob(function (b) { b ? ok(b) : no(new Error('toBlob')); }, 'image/jpeg', 0.92); })
+      .then(function (b) { return setDpi(b, Math.round(k * 72)); })
+      .then(function (b) { var o = { blob: b, name: loadFileName('.jpg'), w: cv.width, h: cv.height, pw: doc.W, ph: doc.H, title: title }; cv.width = cv.height = 1; return o; });
   }
 
   // ================= live profile editor: tap a line to trim it, add a point or rename one =================
@@ -1839,7 +2217,8 @@ details.help a{color:var(--accent);word-break:break-all}
     return chain.then(function () { return out; });
   }
   function makeJpg() { return makeJpgs().then(function (a) { return a[0]; }); }
-  function msg(s) { $('saveMsg').textContent = s || ''; }
+  var MSGID = 'saveMsg';   // V24: the load card's buttons write to their own status line
+  function msg(s) { $(MSGID).textContent = s || ''; }
   function saveAll(list) {   // one file after another; browsers may ask once to allow several downloads
     var done = 0;
     return list.reduce(function (pr, o, i) {
@@ -1951,6 +2330,7 @@ details.help a{color:var(--accent);word-break:break-all}
   function syncInputs() {
     $('cTitle').value = S.title; $('cSub').value = S.sub; $('cNote').value = S.note;
     $('cTitle').placeholder = mainR() ? mainR().name : '';
+    $('ldBody').value = S.body;   // V24
     ['ori'].forEach(function (k) { var el = document.querySelector('input[name="' + k + '"][value="' + S[k] + '"]'); if (el) el.checked = true; });
   }
   function twoStep(btn, warn, fn) {   // a second press within 4 s confirms
@@ -2017,6 +2397,52 @@ details.help a{color:var(--accent);word-break:break-all}
         });
       }).catch(function (e) { msg(String(e && e.message || e)); }).then(function () { b.disabled = false; });
     });
+    // V24: the load card
+    $('ldBody').addEventListener('input', function () { S.body = this.value; drawLoadSoon(); saveSoon(); });
+    $('ldCmp').addEventListener('change', function () { var id = +this.value; ROUTES.forEach(function (r) { r.o.cmp = r.id === id; }); drawLoadSoon(); saveSoon(); });
+    function packRoute(el) { var pk = el.closest('.pk'), id = pk ? +pk.getAttribute('data-id') : -1; return ROUTES.filter(function (q) { return q.id === id; })[0] || null; }
+    $('ldPacks').addEventListener('input', function (e) {
+      var el = e.target, f = el.getAttribute('data-f'), row = el.closest('[data-j]'), r = packRoute(el); if (!f || !row || !r) return;
+      var j = +row.getAttribute('data-j'), v = num(el.value);
+      if (!Array.isArray(r.o.pack)) r.o.pack = [];
+      while (r.o.pack.length <= j) r.o.pack.push({});
+      r.o.pack[j][f] = v !== null && v >= 0 ? v : null;
+      drawLoadSoon(); saveSoon();
+    });
+    $('ldPacks').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]'), r = b ? packRoute(b) : null; if (!r) return;
+      var P = Array.isArray(r.o.pack) && r.o.pack.length ? r.o.pack : [{}];
+      if (b.getAttribute('data-act') === 'pkadd') P.push({ at: null, lo: null, hi: null });
+      else if (b.getAttribute('data-act') === 'pkdel') P.splice(+b.closest('[data-j]').getAttribute('data-j'), 1);
+      else return;
+      r.o.pack = P; renderPacks(); drawLoad(); saveSoon();
+      if (b.getAttribute('data-act') === 'pkadd') { var ins = document.querySelectorAll('#ldPacks .pk[data-id="' + r.id + '"] [data-f="at"]'); if (ins.length) ins[ins.length - 1].focus(); }
+    });
+    function loadRun(b, note, run) { b.disabled = true; MSGID = 'ldMsg'; msg(note); return run().catch(function (e) { msg(String(e && e.message || e)); }).then(function () { b.disabled = false; MSGID = 'saveMsg'; }); }
+    $('btnLdSave').addEventListener('click', function () { loadRun(this, _t('產生圖片中…'), function () { return makeLoadJpg().then(function (o) { return saveAll([o]); }); }); });
+    if (canShareFiles()) {
+      $('btnLdShare').hidden = false;
+      $('btnLdShare').addEventListener('click', function () {
+        loadRun(this, _t('產生圖片中…'), function () {
+          return makeLoadJpg().then(function (o) {
+            var f = new File([o.blob], o.name, { type: 'image/jpeg' });
+            if (navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: o.title }).then(function () { msg(_t('已開啟分享。')); }, function (e) { if (e && e.name === 'AbortError') msg(''); else { msg(_t('這個瀏覽器不能直接分享圖片，已改為下載。')); return saveAll([o]); } });
+            msg(_t('這個瀏覽器不能直接分享圖片，已改為下載。')); return saveAll([o]);
+          });
+        });
+      });
+    }
+    $('btnLdPdf').addEventListener('click', function () {   // the JPG put in a PDF byte for byte, the page as large as the card
+      loadRun(this, _t('產生 PDF 中…'), function () {
+        return makeLoadJpg().then(function (o) {
+          return o.blob.arrayBuffer().then(function (u) {
+            var name = loadFileName('.pdf'), pdf = pdfOfJpgs([{ u: new Uint8Array(u), pw: Math.round(o.pw * 100) / 100, ph: Math.round(o.ph * 100) / 100 }], o.title, 'https://shainyhsu.github.io/multi-route-profile-comparison/');
+            if (canSharePdf()) return navigator.share({ files: [new File([pdf], name, { type: 'application/pdf' })], title: o.title }).then(function () { msg(_t('已開啟分享。')); }, function (e) { if (e && e.name === 'AbortError') msg(''); else return saveBlob(pdf, name); });
+            return saveBlob(pdf, name);
+          });
+        });
+      });
+    });
     $('langBtn').addEventListener('click', function () {
       LANG = LANG === 'en' ? 'zh' : 'en'; lsSet('rpc.lang', LANG); applyLang();
       swapNames();
@@ -2029,7 +2455,7 @@ details.help a{color:var(--accent);word-break:break-all}
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 16px "Barlow Semi Condensed"'), document.fonts.load('500 16px "Barlow Semi Condensed"')]).catch(function () { return null; }) : Promise.resolve();
     Promise.race([fonts, new Promise(function (ok) { setTimeout(ok, 2500); })]).then(drawPreview);
   }
-  window.RPC = { buildDoc: buildDoc, cardData: cardData, makeJpg: makeJpg, makeJpgs: makeJpgs, routes: function () { return ROUTES; }, state: S, refresh: refresh, addParsed: function (p, n) { var r = addParsed(p, n); renderList(); refresh(); return r; }, parseXml: parseXml, version: VERSION };
+  window.RPC = { buildDoc: buildDoc, cardData: cardData, makeJpg: makeJpg, makeJpgs: makeJpgs, routes: function () { return ROUTES; }, state: S, refresh: refresh, addParsed: function (p, n) { var r = addParsed(p, n); renderList(); refresh(); return r; }, parseXml: parseXml, loadData: loadData, buildLoadDoc: buildLoadDoc, makeLoadJpg: makeLoadJpg, version: VERSION };
   init();
 })();
 

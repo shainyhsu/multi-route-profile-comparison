@@ -15,6 +15,7 @@ Put the distance–elevation profiles of several hiking routes on one chart and 
 - Print layout: true-scale (1:1) profile, elevation profile with pack-load spans, legend, route notes, grade bands with pack loads, and a distance-by-grade table with the steepest 300 m and 1 km
 - A4 at 300 dpi (portrait 2,480 × 3,508 px, landscape 3,508 × 2,480 px) with 10 mm print margins; the landscape profile spans the full page width; longer content continues onto additional pages
 - Per route: section by waypoint or km, reverse, scale to the posted trail distance, names and short name, line color and style, pack load (full pack or daypack), grade-table option, notes, and which points to mark
+- Load comparison card: body weight, each route’s pack weight (a fixed weight or a range, changing along the way if needed) and a comparison route give the uphill work (kJ) and the estimated walking energy (kcal, Minetti et al. 2002, net of rest) of every charted route, with the distance walked above 3,000 m; saved as one tall card 2,480 px wide (JPG or PDF)
 - Traditional Chinese / English interface (English uses official or established English place names and American usage); light/dark page (dark by default, shared with the other tools); the card itself is always light for printing and sharing
 - Two-column page layout on laptops and desktops
 
@@ -24,6 +25,7 @@ Put the distance–elevation profiles of several hiking routes on one chart and 
 2. Add GPX or KML files, or try the sample
 3. Adjust each route and the card settings
 4. Download the JPG pages, or share them from a phone; Share PDF puts all pages in one PDF file at the same 300 dpi
+5. For the load card, enter the body weight and each route’s pack weight under Load comparison, then download or share it the same way
 
 ## Tech
 
@@ -37,6 +39,7 @@ Copyright (c) 2026 Shainy Hsu. All rights reserved. See [LICENSE](LICENSE).
 
 Newest first. Times are Taiwan time (UTC+8). Also kept in [CHANGELOG.md](CHANGELOG.md).
 
+- V24 | 2026-12-13 08:41 | New load comparison card: body weight, each route's pack weight (fixed, a range, or changing along the way) and a comparison route give every charted route's uphill work (kJ) and estimated walking energy (kcal, Minetti et al. 2002), plus the distance walked above 3,000 m, on one tall card to download or share as JPG or PDF. The Share button no longer shows in browsers that cannot share.
 - V23 | 2026-12-06 07:03 | The note on a very long save link says messaging apps may cut it, without naming one app.
 - V22 | 2026-12-04 23:12 | New Share PDF button next to Share (Download PDF where the browser cannot share it): all A4 pages in one PDF file, each page's JPG put in unchanged, so a messaging app that compresses images passes the full 300 dpi pages on. The JPG buttons are unchanged.
 - V21 | 2026-11-25 09:35 | The light/dark switch now also keeps <meta name="color-scheme"> in step with the theme, as Modern Web Guidance asks; colors and layout unchanged.

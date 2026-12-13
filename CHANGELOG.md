@@ -2,6 +2,7 @@
 
 Newest first. Each update of the page is one version. Times are Taiwan time (UTC+8).
 
+- V24 | 2026-12-13 08:41 | New load comparison card: body weight, each route's pack weight (fixed, a range, or changing along the way) and a comparison route give every charted route's uphill work (kJ) and estimated walking energy (kcal, Minetti et al. 2002), plus the distance walked above 3,000 m, on one tall card to download or share as JPG or PDF. The Share button no longer shows in browsers that cannot share.
 - V23 | 2026-12-06 07:03 | The note on a very long save link says messaging apps may cut it, without naming one app.
 - V22 | 2026-12-04 23:12 | New Share PDF button next to Share (Download PDF where the browser cannot share it): all A4 pages in one PDF file, each page's JPG put in unchanged, so a messaging app that compresses images passes the full 300 dpi pages on. The JPG buttons are unchanged.
 - V21 | 2026-11-25 09:35 | The light/dark switch now also keeps <meta name="color-scheme"> in step with the theme, as Modern Web Guidance asks; colors and layout unchanged.
