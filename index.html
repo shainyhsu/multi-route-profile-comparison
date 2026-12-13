@@ -324,7 +324,7 @@ details.help a{color:var(--accent);word-break:break-all}
         <label for="ldBody">體重（kg）<input type="number" id="ldBody" min="10" max="250" step="1" inputmode="decimal" placeholder="50"></label>
         <label for="ldAge">年齡層（靜息與年齡係數）<select id="ldAge"><option value="3">3–9 歲</option><option value="10">10–17 歲</option><option value="18">18–29 歲</option><option value="30">30–59 歲</option><option value="60">60 歲以上</option></select></label>
       </div>
-      <p class="hint">基礎代謝取男女兩式的平均；活動熱量 3–9 歲與 60 歲以上 ×1.1。</p>
+      <p class="hint">基礎代謝取男女兩式的平均；3–9 歲與 60 歲以上的活動熱量依坡度乘年齡係數。</p>
       </div>
       <div class="setrow"><span>步速</span>
         <div class="form"><label class="full" for="ldCal">步速依據（Tobler 健行函數，每 20 m 依坡度）<select id="ldCal"></select></label></div>
@@ -349,13 +349,13 @@ details.help a{color:var(--accent);word-break:break-all}
         <p>步速：每 20 m 依坡度用 Tobler 健行函數（平地時速 5 km，約 −5% 的緩下坡最快，時速 6 km），每條路線同一套，比較才公平。選一條實走路線校正時，每條路線的移動時間乘上同一個倍數（它的實際移動時間 ÷ Tobler 時間），沒有時間的路線再依它的停留比例估總時間。分段時間（選用）：在步程試算按「下載分段時間」再到這裡載入，會用各段的路況係數與規劃時間；有時間的實走紀錄帶著實際時間，才能當校正基準。兩頁的長度不同時按比例對應；長度差 10% 以上或高度走向相反會提醒。</p>
         <p>長時間揹負的耗能會隨時間上升：Patton 等（1991）背重約體重 41% 以上走 12 km，攝氧量上升 10–18%；這裡未計，低氧也未計。</p>
         <p>靜息熱量＝基礎代謝 × 時間。基礎代謝用 Schofield（1985）依體重與年齡層，取男女兩式的平均：行走耗能的公式沒有性別項，同體重的男女只差在基礎代謝（約一成），熱量合計只差幾個百分點，所以不分男女。時間填出發到抵達的總時數（含休息），不填就用步程試算的總時間，再沒有就依實走校正推估（標「估」），都沒有就不算。熱量合計＝活動＋靜息，圖上分開標示：長條的斜線段是靜息，下方一行是各自的數字。</p>
-        <p>年齡：行走公式（Santee、LCDA）的受試者是年輕成人，所以活動熱量一律扣 18–29 歲成人的基礎代謝（同體重、男女平均；每公斤最多 1.31 W，約 49 kg 以下用這個上限，讓 Santee 與 LCDA 一致），再乘年齡係數；所選年齡層的基礎代謝只算在靜息熱量。兒童每公斤的基礎代謝較高、長者較低，若從成人公式扣掉自己的基礎代謝，這個差會被錯算成活動熱量（16 kg 的孩子在平地少算約六成）。UNU 也指出：成人每公斤的活動耗能不能直接用在兒童，年齡越小誤差越大，17–19 歲才與成人相近（Torún 1990）。年齡係數依每公斤淨耗能的研究：3–9 歲 ×1.1（慢速與成人相近；5–6 歲走平地多約 36%；與 UNU 的兒童算法相比，本頁在 15% 爬坡揹體重 10% 時高 8–18%，平地時速 4 km 低 15–28%）；10–59 歲 ×1.0（10 歲以後與成人相近，60–69 歲仍相近）；60 歲以上 ×1.1（上坡多 7–13%，平地約 17%，−6% 下坡一項研究多 47%；常運動者在地面走可能沒差）。兩個 1.1 是依文獻推估，尚未實測。</p>
+        <p>年齡：行走公式（Santee、LCDA）的受試者是年輕成人，所以活動熱量一律扣 18–29 歲成人的基礎代謝（同體重、男女平均；每公斤最多 1.31 W，約 49 kg 以下用這個上限，讓 Santee 與 LCDA 一致），再乘年齡係數；所選年齡層的基礎代謝只算在靜息熱量。兒童每公斤的基礎代謝較高、長者較低，若從成人公式扣掉自己的基礎代謝，這個差會被錯算成活動熱量（16 kg 的孩子在平地少算約六成）。UNU 也指出：成人每公斤的活動耗能不能直接用在兒童，年齡越小誤差越大，17–19 歲才與成人相近（Torún 1990）。年齡係數看每公斤淨耗能，依坡度分三點（下坡 5%、平地、上坡 5%，中間直線內插，超過照端點），每點取量過那個坡度的研究的中位數（與各研究的平均偏差最小）：60 歲以上下坡 ×1.35（×1.47、×1.22）、平地 ×1.17（×1.03–1.19 五篇）、上坡 ×1.07（×1.03、×1.07、×1.11）；3–9 歲平地 ×1.31（×1.00、×1.26、×1.36、×1.50），上坡、下坡沒有兒童實測：上坡在 UNU 規則（×0.87–0.99）與平地值之間取 ×1.1，下坡用平地值；10–59 歲三點都 ×1.0（10 歲以後與成人相近，60–69 歲仍相近）。這些係數依文獻推估，尚未實測；陡坡（12% 以上）各年齡都沒有實測，用上坡、下坡端點。</p>
         <p>每公里與每小時的活動熱量（表格最右欄）：活動熱量 ÷ 步行距離，以及活動熱量 ÷ 行進時間（依步速推估，不含休息）。陡坡走得慢，每公里耗能高，每小時不一定高；比較陡、緩兩條路線時兩個都要看。</p>
         <p>高度用圖卡上那條平滑剖面（每 20 m 一點、前後三點平均），爬升、下降和上方圖卡相同。區間的兩端各算一次，不是誤差範圍；中途換背重的 km 以圖上的距離為準。</p>
         <p>海拔 3,000 公尺以上的行走距離：平滑剖面在 3,000 m 以上的水平距離，不是停留時間，也不代表高度適應。鏡像（原路折返）的路線標＊。對照路線預設第二條，可在上方改。</p>
         <p>圖寬 2,480 px（300 dpi），高度隨路線數；整張超過 1,600 萬像素（iPhone 畫布上限）時等比縮小，實際尺寸寫在下載鈕下方。分享 PDF：JPG 原樣放進 PDF，傳到訊息 App 不會被壓縮。</p>
         <p class="hint">出處：Pandolf KB 等 1977，<a href="https://doi.org/10.1152/jappl.1977.43.4.577" target="_blank" rel="noopener">J Appl Physiol 43:577</a>；Santee WR 等 2001，Aviat Space Environ Med 72:562–566；Looney DP、Santee WR 等 2018，<a href="https://academic.oup.com/milmed/article/183/9-10/e357/5025891" target="_blank" rel="noopener">Mil Med 183:e357</a>；Looney DP 等 2019，<a href="https://doi.org/10.1249/MSS.0000000000002002" target="_blank" rel="noopener">Med Sci Sports Exerc 51:1954</a>；Looney DP 等 2022，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8919998/" target="_blank" rel="noopener">PMC8919998</a>；Patton JF 等 1991，<a href="https://doi.org/10.1007/BF00235175" target="_blank" rel="noopener">Eur J Appl Physiol 63:89</a>；Schofield WN 1985，<a href="https://pubmed.ncbi.nlm.nih.gov/4044297/" target="_blank" rel="noopener">PMID 4044297</a>；Tobler W 1993，NCGIA Technical Report 93-1</p>
-        <p class="hint">年齡出處：Torún B 1990，<a href="https://archive.unu.edu/unupress/food2/UID09E/uid09e0n.htm" target="_blank" rel="noopener">UNU/IDECG</a>；DeJaeger D 等 2001，<a href="https://doi.org/10.1007/s004240000443" target="_blank" rel="noopener">Pflügers Arch 441:538</a>；Schepens B 等 2004，<a href="https://doi.org/10.1242/jeb.00793" target="_blank" rel="noopener">J Exp Biol 207:587</a>；Rose VL、Arellano CJ 2021，<a href="https://doi.org/10.1242/jeb.243040" target="_blank" rel="noopener">J Exp Biol 224:jeb243040</a>；Hortobágyi T 等 2011，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3074960/" target="_blank" rel="noopener">J Gerontol A 66:541</a>；Ortega JD、Farley CT 2015，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306638/" target="_blank" rel="noopener">J Electromyogr Kinesiol 25:193</a>；Gaesser GA 等 2018，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5867372/" target="_blank" rel="noopener">J Appl Physiol 124:414</a>；Das Gupta S 等 2019，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6620279/" target="_blank" rel="noopener">Sci Rep 9:9956</a>；Das Gupta S 等 2021，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8416847/" target="_blank" rel="noopener">Eur J Appl Physiol 121:2787</a></p>
+        <p class="hint">年齡出處：Torún B 1990，<a href="https://archive.unu.edu/unupress/food2/UID09E/uid09e0n.htm" target="_blank" rel="noopener">UNU/IDECG</a>；DeJaeger D 等 2001，<a href="https://doi.org/10.1007/s004240000443" target="_blank" rel="noopener">Pflügers Arch 441:538</a>；Schepens B 等 2004，<a href="https://doi.org/10.1242/jeb.00793" target="_blank" rel="noopener">J Exp Biol 207:587</a>；Rose VL、Arellano CJ 2021，<a href="https://doi.org/10.1242/jeb.243040" target="_blank" rel="noopener">J Exp Biol 224:jeb243040</a>；Hortobágyi T 等 2011，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3074960/" target="_blank" rel="noopener">J Gerontol A 66:541</a>；Ortega JD、Farley CT 2015，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306638/" target="_blank" rel="noopener">J Electromyogr Kinesiol 25:193</a>；Gaesser GA 等 2018，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5867372/" target="_blank" rel="noopener">J Appl Physiol 124:414</a>；Das Gupta S 等 2019，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6620279/" target="_blank" rel="noopener">Sci Rep 9:9956</a>；Das Gupta S 等 2021，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8416847/" target="_blank" rel="noopener">Eur J Appl Physiol 121:2787</a>；Morgan DW 等 2002，<a href="https://doi.org/10.1097/00005768-200212000-00035" target="_blank" rel="noopener">Med Sci Sports Exerc 34:2097</a>；Horiuchi M 等 2015，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5812843/" target="_blank" rel="noopener">J Exerc Sci Fit 13:79</a></p>
       </details>
     </section>
     </div>
@@ -503,7 +503,7 @@ details.help a{color:var(--accent);word-break:break-all}
     '基準': 'Reference', '實走': 'Walked', '規劃': 'Planned', '虛線＝基準路線': 'Dashed tick: main route',
     '淺色段＝背重與時間區間的上端': 'Light: upper end of the pack and time ranges', '斜線段＝靜息': 'Hatched: resting', '海拔 3,000 公尺以上的行走距離': 'Distance walked above 3,000 m',
     '＊{0}：回程以單程航跡鏡像。': '*{0}: the way back mirrors the one-way track.', '揹負「未填」的路線只算體重。': 'Routes with the pack load “not set” count body weight only.', '時間「未填」的路線不含靜息熱量。': 'Routes with the time “not set” leave out resting energy.',
-    '熱量：活動＝每 20 m 依步速、坡度、背重與路況算出的代謝率，扣掉 18–29 歲成人的基礎代謝，再乘年齡係數。坡度 8% 內用 Santee 等人（Pandolf 1977 加下坡修正），12% 以上用 LCDA（Looney 等 2019、2022），中間以雙曲正切漸變；步速用 Tobler 健行函數（平地時速 5 km）{2}；路況係數 η：林道 1.0、一般步道 1.1、樹根岩塊 1.5、泥濘草徑 1.6，有分段時間的路線依各段。靜息＝Schofield（1985）基礎代謝 × 時間（{0}，取男女兩式的平均，每小時約 {1} 大卡，男、女各差約 {3}%）。行走耗能的公式沒有性別項，所以不分男女。': 'Energy: activity = a metabolic rate for every 20 m from speed, grade, pack weight and terrain, less an 18–29-year-old’s basal rate, × the age factor. Up to 8% grade Santee et al. (Pandolf 1977 with a downhill correction), from 12% the LCDA (Looney et al. 2019, 2022), a hyperbolic-tangent change between; speed from Tobler’s hiking function (5 km/h on the level){2}; terrain factor η: forest road 1.0, trail 1.1, roots & rocks 1.5, muddy grass path 1.6, by segment where segment times are loaded. Resting = basal metabolic rate (Schofield 1985) × time ({0}, the mean of the men’s and women’s equations: about {1} kcal an hour, each about {3}% from it). The walking equations have no sex term, so men and women are not split.', '長時間揹負的耗能會隨時間上升（Patton 等 1991：背重約體重 41% 以上時，12 km 內上升 10–18%），本表未計；低氧也未計。路線資料來自提供的航跡。': 'Energy cost rises over a long carry (Patton et al. 1991: loads of about 41% of body weight or more, up 10–18% within 12 km); not counted here, nor is thin air. Route data from the supplied tracks.'
+    '熱量：活動＝每 20 m 依步速、坡度、背重與路況算出的代謝率，扣掉 18–29 歲成人的基礎代謝，再依坡度乘年齡係數。坡度 8% 內用 Santee 等人（Pandolf 1977 加下坡修正），12% 以上用 LCDA（Looney 等 2019、2022），中間以雙曲正切漸變；步速用 Tobler 健行函數（平地時速 5 km）{2}；路況係數 η：林道 1.0、一般步道 1.1、樹根岩塊 1.5、泥濘草徑 1.6，有分段時間的路線依各段。靜息＝Schofield（1985）基礎代謝 × 時間（{0}，取男女兩式的平均，每小時約 {1} 大卡，男、女各差約 {3}%）。行走耗能的公式沒有性別項，所以不分男女。': 'Energy: activity = a metabolic rate for every 20 m from speed, grade, pack weight and terrain, less an 18–29-year-old’s basal rate, × the age factor for its grade. Up to 8% grade Santee et al. (Pandolf 1977 with a downhill correction), from 12% the LCDA (Looney et al. 2019, 2022), a hyperbolic-tangent change between; speed from Tobler’s hiking function (5 km/h on the level){2}; terrain factor η: forest road 1.0, trail 1.1, roots & rocks 1.5, muddy grass path 1.6, by segment where segment times are loaded. Resting = basal metabolic rate (Schofield 1985) × time ({0}, the mean of the men’s and women’s equations: about {1} kcal an hour, each about {3}% from it). The walking equations have no sex term, so men and women are not split.', '長時間揹負的耗能會隨時間上升（Patton 等 1991：背重約體重 41% 以上時，12 km 內上升 10–18%），本表未計；低氧也未計。路線資料來自提供的航跡。': 'Energy cost rises over a long carry (Patton et al. 1991: loads of about 41% of body weight or more, up 10–18% within 12 km); not counted here, nor is thin air. Route data from the supplied tracks.'
   });
   var LANG = (function () {
     var nav = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
@@ -519,7 +519,7 @@ details.help a{color:var(--accent);word-break:break-all}
     '背 {0}・{1}': 'Pack {0} · {1}', '時間未填': 'no time'
   });
   Object.assign(EN, {   // V26: men and women at the same weight
-    '男女平均': 'men and women averaged', '基礎代謝取男女兩式的平均；活動熱量 3–9 歲與 60 歲以上 ×1.1。': 'The basal rate is the mean of the men’s and women’s equations; activity ×1.1 at ages 3–9 and 60 and over.',
+    '男女平均': 'men and women averaged', '基礎代謝取男女兩式的平均；3–9 歲與 60 歲以上的活動熱量依坡度乘年齡係數。': 'The basal rate is the mean of the men’s and women’s equations; at ages 3–9 and 60 and over, activity × an age factor that depends on the grade.',
     '大卡・活動＋靜息': 'kcal · activity + resting', '活動 {0}＋靜息 {1}': 'activity {0} + resting {1}', '活動 {0}（未計靜息）': 'activity {0} (no resting)',
     '{0} 大卡': '{0} kcal',
     '活動熱量': 'Activity energy', '大卡・不含靜息': 'kcal · no resting', '每公里': 'Per km', '每小時': 'Per hour',
@@ -539,13 +539,12 @@ details.help a{color:var(--accent);word-break:break-all}
     '時間標（估）：依「{0}」實走校正推估，移動時間 ×（1＋停留 {1}%）。': 'Times marked “est.” are estimated from “{0}” as walked: moving time × (1 + {1}% stops).',
     '，依「{0}」實走校正為 {1} 倍時間': ', calibrated on “{0}” as walked to {1} × its time',
     '；Tobler W 1993，NCGIA Technical Report 93-1': '; Tobler W 1993, NCGIA Technical Report 93-1',
-    '・活動 ×{0}': ', activity ×{0}',
-    '年齡係數 ×1.1（3–9 歲，依文獻推估）：慢速時每公斤淨耗能與成人相近（DeJaeger 等 2001），5–6 歲走平地多約 36%（Rose、Arellano 2021）；與 UNU 的兒童算法相比，爬坡略高、平地常速偏低（Torún 1990）。': 'Age factor ×1.1 (ages 3–9, estimated from studies): slow walking costs children about what it costs adults per kg (DeJaeger et al. 2001); 5–6-year-olds spent about 36% more on the level (Rose & Arellano 2021); against the UNU method for children, this card is a little higher on climbs and lower at a usual level pace (Torún 1990).',
+    '年齡係數（3–9 歲，依文獻推估）：平地與下坡 ×1.31，上坡 5% 起 ×1.1。平地取實測的中位數（DeJaeger 等 2001 相近；Morgan 等 2002 換算 6、8 歲 ×1.50、×1.26；Rose、Arellano 2021 的 5–6 歲 ×1.36）；上坡、下坡沒有兒童實測，上坡取 UNU 規則（Torún 1990，×0.87–0.99）與平地值之間。': 'Age factor (ages 3–9, estimated from studies): ×1.31 on the level and downhill, ×1.1 from 5% uphill. The level value is the median of the measurements (DeJaeger et al. 2001 about the same; Morgan et al. 2002 works out to ×1.50 and ×1.26 at 6 and 8 years; Rose & Arellano 2021 ×1.36 at 5–6); no study measured children uphill or downhill, so uphill sits between the UNU rules (Torún 1990, ×0.87–0.99) and the level value.',
     '年齡係數 ×1.0（10–17 歲）：10 歲以後每公斤淨耗能與成人相近（Schepens 等 2004；DeJaeger 等 2001），只換基礎代謝；與 UNU 的兒童算法相比，爬坡相近、平地常速偏低（Torún 1990）。': 'Age factor ×1.0 (ages 10–17): from about 10 years the net cost per kg matches adults’ (Schepens et al. 2004; DeJaeger et al. 2001), so only the basal rate changes; against the UNU method for children, this card is close on climbs and lower at a usual level pace (Torún 1990).',
     '年齡係數 ×1.0（18–29 歲）：行走公式的受試者就是年輕成人。': 'Age factor ×1.0 (ages 18–29): the walking equations come from young adults.',
     '年齡係數 ×1.0（30–59 歲）：每公斤耗能到 60–69 歲仍與年輕成人相近（Gaesser 等 2018）。': 'Age factor ×1.0 (ages 30–59): the cost per kg still matches young adults’ at 60–69 (Gaesser et al. 2018).',
-    '年齡係數 ×1.1（60 歲以上，依文獻推估）：上坡每公斤淨耗能多 7–13%（Hortobágyi 等 2011；Ortega、Farley 2015），平地約多 17%（Das Gupta 等 2019）；60–69 歲或常運動者在地面走可能沒差（Gaesser 等 2018；Das Gupta 等 2021）。': 'Age factor ×1.1 (60 and over, estimated from studies): the net cost per kg is 7–13% higher uphill (Hortobágyi et al. 2011; Ortega & Farley 2015) and about 17% higher on the level (Das Gupta et al. 2019); people of 60–69, or who exercise regularly, may show no difference walking over ground (Gaesser et al. 2018; Das Gupta et al. 2021).',
-    '年齡：行走公式（Santee、LCDA）的受試者是年輕成人，所以活動熱量一律扣 18–29 歲成人的基礎代謝（同體重、男女平均；每公斤最多 1.31 W，約 49 kg 以下用這個上限，讓 Santee 與 LCDA 一致），再乘年齡係數；所選年齡層的基礎代謝只算在靜息熱量。兒童每公斤的基礎代謝較高、長者較低，若從成人公式扣掉自己的基礎代謝，這個差會被錯算成活動熱量（16 kg 的孩子在平地少算約六成）。UNU 也指出：成人每公斤的活動耗能不能直接用在兒童，年齡越小誤差越大，17–19 歲才與成人相近（Torún 1990）。年齡係數依每公斤淨耗能的研究：3–9 歲 ×1.1（慢速與成人相近；5–6 歲走平地多約 36%；與 UNU 的兒童算法相比，本頁在 15% 爬坡揹體重 10% 時高 8–18%，平地時速 4 km 低 15–28%）；10–59 歲 ×1.0（10 歲以後與成人相近，60–69 歲仍相近）；60 歲以上 ×1.1（上坡多 7–13%，平地約 17%，−6% 下坡一項研究多 47%；常運動者在地面走可能沒差）。兩個 1.1 是依文獻推估，尚未實測。': 'Age: the walking equations (Santee, LCDA) come from young adults, so activity always takes off an 18–29-year-old’s basal rate (same weight, men and women averaged; at most 1.31 W per kg, the cap below about 49 kg, which keeps Santee and LCDA in step), then × the age factor; the chosen age group’s own basal rate goes only into resting energy. Children have a higher basal rate per kg and older adults a lower one, so taking their own off the adult equations would turn that difference into activity (a 16 kg child would get about 60% too little on the level). The UNU also warns that adults’ energy costs per kg should not be used for children, the error growing the younger they are, and that 17–19-year-olds match adults (Torún 1990). The age factor follows studies of net walking cost per kg: ages 3–9 ×1.1 (the same as adults when slow; 5–6-year-olds about 36% more on the level; against the UNU method for children this card is 8–18% higher climbing 15% with a pack of 10% of body weight, and 15–28% lower on the level at 4 km/h); ages 10–59 ×1.0 (matching adults from about 10 years, and still at 60–69); 60 and over ×1.1 (7–13% more uphill, about 17% on the level, 47% more on a −6% descent in one study; people who exercise regularly may show no difference walking over ground). Both 1.1s are estimates from the studies, not yet tested.',
+    '年齡係數（60 歲以上，依文獻推估）：下坡 5% 起 ×1.35、平地 ×1.17、上坡 5% 起 ×1.07，各取實測的中位數（下坡 Hortobágyi 等 2011、Horiuchi 等 2015；平地加 Ortega、Farley 2015、Das Gupta 等 2019、2021；上坡同前三篇）；60–69 歲或常運動者可能較低（Gaesser 等 2018；Das Gupta 等 2021）。': 'Age factor (60 and over, estimated from studies): ×1.35 from 5% downhill, ×1.17 on the level, ×1.07 from 5% uphill, each the median of the measurements (downhill Hortobágyi et al. 2011, Horiuchi et al. 2015; on the level also Ortega & Farley 2015, Das Gupta et al. 2019 and 2021; uphill the first three); people of 60–69, or who exercise regularly, may be lower (Gaesser et al. 2018; Das Gupta et al. 2021).',
+    '年齡：行走公式（Santee、LCDA）的受試者是年輕成人，所以活動熱量一律扣 18–29 歲成人的基礎代謝（同體重、男女平均；每公斤最多 1.31 W，約 49 kg 以下用這個上限，讓 Santee 與 LCDA 一致），再乘年齡係數；所選年齡層的基礎代謝只算在靜息熱量。兒童每公斤的基礎代謝較高、長者較低，若從成人公式扣掉自己的基礎代謝，這個差會被錯算成活動熱量（16 kg 的孩子在平地少算約六成）。UNU 也指出：成人每公斤的活動耗能不能直接用在兒童，年齡越小誤差越大，17–19 歲才與成人相近（Torún 1990）。年齡係數看每公斤淨耗能，依坡度分三點（下坡 5%、平地、上坡 5%，中間直線內插，超過照端點），每點取量過那個坡度的研究的中位數（與各研究的平均偏差最小）：60 歲以上下坡 ×1.35（×1.47、×1.22）、平地 ×1.17（×1.03–1.19 五篇）、上坡 ×1.07（×1.03、×1.07、×1.11）；3–9 歲平地 ×1.31（×1.00、×1.26、×1.36、×1.50），上坡、下坡沒有兒童實測：上坡在 UNU 規則（×0.87–0.99）與平地值之間取 ×1.1，下坡用平地值；10–59 歲三點都 ×1.0（10 歲以後與成人相近，60–69 歲仍相近）。這些係數依文獻推估，尚未實測；陡坡（12% 以上）各年齡都沒有實測，用上坡、下坡端點。': 'Age: the walking equations (Santee, LCDA) come from young adults, so activity always takes off an 18–29-year-old’s basal rate (same weight, men and women averaged; at most 1.31 W per kg, the cap below about 49 kg, which keeps Santee and LCDA in step), then × the age factor; the chosen age group’s own basal rate goes only into resting energy. Children have a higher basal rate per kg and older adults a lower one, so taking their own off the adult equations would turn that difference into activity (a 16 kg child would get about 60% too little on the level). The UNU also warns that adults’ energy costs per kg should not be used for children, the error growing the younger they are, and that 17–19-year-olds match adults (Torún 1990). The age factor follows the net walking cost per kg at three grades (5% downhill, level, 5% uphill; straight lines between, held beyond), each the median of the studies that measured that grade (the least mean deviation from them): 60 and over ×1.35 downhill (×1.47, ×1.22), ×1.17 on the level (×1.03–1.19 in five studies), ×1.07 uphill (×1.03, ×1.07, ×1.11); ages 3–9 ×1.31 on the level (×1.00, ×1.26, ×1.36, ×1.50), with no measurements of children uphill or downhill: uphill takes ×1.1, between the UNU rules (×0.87–0.99) and the level value, and downhill the level value; ages 10–59 ×1.0 at all three (matching adults from about 10 years, and still at 60–69). These factors are estimates from the studies, not yet tested; no age group was measured on steep grades (12% and more), which take the uphill and downhill ends.',
     '年齡出處：Torún B 1990，': 'Age sources: Torún B 1990, ',
     '；DeJaeger D 等 2001，': '; DeJaeger D et al. 2001, ',
     '；Schepens B 等 2004，': '; Schepens B et al. 2004, ',
@@ -554,7 +553,10 @@ details.help a{color:var(--accent);word-break:break-all}
     '；Ortega JD、Farley CT 2015，': '; Ortega JD, Farley CT 2015, ',
     '；Gaesser GA 等 2018，': '; Gaesser GA et al. 2018, ',
     '；Das Gupta S 等 2019，': '; Das Gupta S et al. 2019, ',
-    '；Das Gupta S 等 2021，': '; Das Gupta S et al. 2021, '
+    '；Das Gupta S 等 2021，': '; Das Gupta S et al. 2021, ',
+    '；Morgan DW 等 2002，': '; Morgan DW et al. 2002, ',
+    '；Horiuchi M 等 2015，': '; Horiuchi M et al. 2015, ',
+    '・活動依坡度 ×{0}–{1}': ', activity by grade ×{0}–{1}'
   });
   (function collect() {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
@@ -955,8 +957,9 @@ details.help a{color:var(--accent);word-break:break-all}
     m: { 3: [22.706, 504.3], 10: [17.686, 658.2], 18: [15.057, 692.2], 30: [11.472, 873.1], 60: [11.711, 587.7] },
     f: { 3: [20.315, 485.9], 10: [13.384, 692.6], 18: [14.818, 486.6], 30: [8.126, 845.6], 60: [9.082, 658.5] } };
   var AGE_TXT = { 3: '3–9 歲', 10: '10–17 歲', 18: '18–29 歲', 30: '30–59 歲', 60: '60 歲以上' };
-  var AGE_F = { 3: 1.1, 10: 1, 18: 1, 30: 1, 60: 1.1 };   // V27 age (Shainy 2026-12-14 05:22): activity × this. [Unverified] the two 1.1s, from studies of net walking cost per kg against young adults (listed in the help): ages 3–9 the same when slow to about a third more on the level, 60+ 7–13% more uphill and about 17% on the level; 10–59 as the young adults the walking models came from
-  var AGE_NOTE = { 3: '年齡係數 ×1.1（3–9 歲，依文獻推估）：慢速時每公斤淨耗能與成人相近（DeJaeger 等 2001），5–6 歲走平地多約 36%（Rose、Arellano 2021）；與 UNU 的兒童算法相比，爬坡略高、平地常速偏低（Torún 1990）。', 10: '年齡係數 ×1.0（10–17 歲）：10 歲以後每公斤淨耗能與成人相近（Schepens 等 2004；DeJaeger 等 2001），只換基礎代謝；與 UNU 的兒童算法相比，爬坡相近、平地常速偏低（Torún 1990）。', 18: '年齡係數 ×1.0（18–29 歲）：行走公式的受試者就是年輕成人。', 30: '年齡係數 ×1.0（30–59 歲）：每公斤耗能到 60–69 歲仍與年輕成人相近（Gaesser 等 2018）。', 60: '年齡係數 ×1.1（60 歲以上，依文獻推估）：上坡每公斤淨耗能多 7–13%（Hortobágyi 等 2011；Ortega、Farley 2015），平地約多 17%（Das Gupta 等 2019）；60–69 歲或常運動者在地面走可能沒差（Gaesser 等 2018；Das Gupta 等 2021）。' };   // V27 age: the card's note on the age factor
+  var AGE_F = { 3: [1.31, 1.31, 1.1], 10: [1, 1, 1], 18: [1, 1, 1], 30: [1, 1, 1], 60: [1.35, 1.17, 1.07] };   // V27 age: activity × this at −5 %, 0 % and +5 % grade, straight between, held beyond (Shainy 2026-12-14 05:22, 06:17「若各類偏差度不能再縮小就上線」). [Unverified] Each is the median of the studies that measured that grade (it gives the least mean deviation from them; listed in the help); 3–9 has none uphill (UNU's rules give 0.87–0.99, the level studies 1.31) and keeps 1.1 between, and none downhill, which takes the level value; 10–59 as the young adults the walking models came from
+  function ageFac(g) { var a = AGE_F[ageKey()], p = 100 * g; return p <= -5 ? a[0] : p >= 5 ? a[2] : p < 0 ? a[1] + (a[0] - a[1]) * -p / 5 : a[1] + (a[2] - a[1]) * p / 5; }   // V27 age: the factor at grade g (decimal)
+  var AGE_NOTE = { 3: '年齡係數（3–9 歲，依文獻推估）：平地與下坡 ×1.31，上坡 5% 起 ×1.1。平地取實測的中位數（DeJaeger 等 2001 相近；Morgan 等 2002 換算 6、8 歲 ×1.50、×1.26；Rose、Arellano 2021 的 5–6 歲 ×1.36）；上坡、下坡沒有兒童實測，上坡取 UNU 規則（Torún 1990，×0.87–0.99）與平地值之間。', 10: '年齡係數 ×1.0（10–17 歲）：10 歲以後每公斤淨耗能與成人相近（Schepens 等 2004；DeJaeger 等 2001），只換基礎代謝；與 UNU 的兒童算法相比，爬坡相近、平地常速偏低（Torún 1990）。', 18: '年齡係數 ×1.0（18–29 歲）：行走公式的受試者就是年輕成人。', 30: '年齡係數 ×1.0（30–59 歲）：每公斤耗能到 60–69 歲仍與年輕成人相近（Gaesser 等 2018）。', 60: '年齡係數（60 歲以上，依文獻推估）：下坡 5% 起 ×1.35、平地 ×1.17、上坡 5% 起 ×1.07，各取實測的中位數（下坡 Hortobágyi 等 2011、Horiuchi 等 2015；平地加 Ortega、Farley 2015、Das Gupta 等 2019、2021；上坡同前三篇）；60–69 歲或常運動者可能較低（Gaesser 等 2018；Das Gupta 等 2021）。' };   // V27 age: the card's note on the age factor
   function ageKey() { return has(AGE_TXT, S.age) ? String(S.age) : '10'; }
   function bmrHour(body) {   // V27: basal metabolic rate in kcal an hour, the mean of the men's and women's equations (the walking models have no sex term; Shainy 2026-12-13 21:04)
     var m = BMR_EQ.m[ageKey()], f = BMR_EQ.f[ageKey()]; return ((m[0] + f[0]) * body + m[1] + f[1]) / 48;
@@ -967,7 +970,7 @@ details.help a{color:var(--accent);word-break:break-all}
   function actRest(body) {   // V27 age: the basal rate taken off the walking models to give activity, W per kg, at every age: an 18–29-year-old's at this weight (men and women averaged; the models came from young adults), so a child's higher or an older adult's lower basal rate does not move activity; at most 1.5 − 0.19, keeping Santee's 1.5 W/kg standing term 0.19 above it as in LCDA, since the adult equation runs high below about 49 kg
     var m = BMR_EQ.m[18], f = BMR_EQ.f[18]; return Math.min(((m[0] + f[0]) * body + m[1] + f[1]) / 48 * J_KCAL / 3600 / body, 1.5 - 0.19);
   }
-  function whoTxt() { var fa = AGE_F[ageKey()]; return _f('{0}・{1}', _t(AGE_TXT[ageKey()]), _t('男女平均')) + (fa !== 1 ? _f('・活動 ×{0}', fa) : ''); }   // V27: one basal rate, men and women averaged; the age factor when it is not 1
+  function whoTxt() { var a = AGE_F[ageKey()], lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return _f('{0}・{1}', _t(AGE_TXT[ageKey()]), _t('男女平均')) + (lo !== 1 || hi !== 1 ? _f('・活動依坡度 ×{0}–{1}', lo, hi) : ''); }   // V27: one basal rate, men and women averaged; the age factor's range when it is not 1
   function hrsOf(r) {   // the time a route takes, start to finish with breaks, in hours: [lo, hi]; null when not filled
     var h = r.o.hrs || {}, lo = num(h.lo), hi = num(h.hi);
     if (!(lo > 0)) lo = hi > 0 ? hi : null;
@@ -1072,7 +1075,7 @@ details.help a{color:var(--accent);word-break:break-all}
     function corr(u, v) { var m = u.length, mu = 0, mv = 0, su = 0, sv = 0, sx = 0, j; for (j = 0; j < m; j++) { mu += u[j] / m; mv += v[j] / m; } for (j = 0; j < m; j++) { su += (u[j] - mu) * (u[j] - mu); sv += (v[j] - mv) * (v[j] - mv); sx += (u[j] - mu) * (v[j] - mv); } return su > 0 && sv > 0 ? sx / Math.sqrt(su * sv) : 1; }
     return { ratio: p.len / 1000 / (span || 1), r: corr(A, B), rRev: corr(A, Bv) };
   }
-  function effortOf(p, segs, body, tf, rest) {   // work: W = Σ m·g·max(dz, 0), N = Σ m·g·max(−dz, 0) in kJ (not shown since V27, 2026-12-13 21:04: N since 14:32, W since then; both kept for checks); activity: Σ (modelW − rest)·t in kcal over each 20 m step at its own speed (tf: V26 the pace, given the grade), null without tf; t: moving seconds
+  function effortOf(p, segs, body, tf, rest, fa) {   // work: W = Σ m·g·max(dz, 0), N = Σ m·g·max(−dz, 0) in kJ (not shown since V27, 2026-12-13 21:04: N since 14:32, W since then; both kept for checks); activity: Σ (modelW − rest)·t in kcal over each 20 m step at its own speed (tf: V26 the pace, given the grade), null without tf; t: moving seconds
     var X = p.x, Z = p.z, n = X.length, w = [0, 0], wn = [0, 0], e = tf ? [0, 0] : null, ts = 0, ds = 0;
     segs.forEach(function (sg) {
       var xs = [sg.a], zs = [zAt(X, Z, sg.a)], up = 0, dn = 0, j0 = 0, j1 = 0, i;
@@ -1085,8 +1088,9 @@ details.help a{color:var(--accent);word-break:break-all}
         if (!e || !(q = tf(xs[i - 1], xs[i], dz / dx)) || !(q.s > 0)) continue;
         ts += q.s; ds += dx;
         v = Math.min(2.5, Math.sqrt(dx * dx + dz * dz) / q.s); g = dz / dx;   // speed along the slope, at most 2.5 m/s (walking)
-        j0 += Math.max(0, modelW(body, sg.lo, v, g, q.eta, rest) - rest * body) * q.s;
-        j1 += Math.max(0, modelW(body, sg.hi, v, g, q.eta, rest) - rest * body) * q.s;
+        var fg = fa ? fa(g) : 1;   // V27 age: the age factor at this step's grade
+        j0 += Math.max(0, modelW(body, sg.lo, v, g, q.eta, rest) - rest * body) * q.s * fg;
+        j1 += Math.max(0, modelW(body, sg.hi, v, g, q.eta, rest) - rest * body) * q.s * fg;
       }
       w[0] += (body + sg.lo) * GRAV * up / 1000; w[1] += (body + sg.hi) * GRAV * up / 1000;
       wn[0] += (body + sg.lo) * GRAV * dn / 1000; wn[1] += (body + sg.hi) * GRAV * dn / 1000;
@@ -1107,17 +1111,17 @@ details.help a{color:var(--accent);word-break:break-all}
     var list = shown().filter(function (r) { return r.p && !r.p.err; }), M = mainR();
     if (!M || list[0] !== M) return null;
     var body = bodyKg(), C = cmpOf(list), cal = calOf(list), k = cal ? cal.k : 1;   // V26 cal: the walked route that sets the pace
-    var bh = bmrHour(body), rest = actRest(body), fa = AGE_F[ageKey()];   // V27: one basal rate (男女平均) for resting; activity = the walking models less an 18–29-year-old's basal rate (rest, W per kg), × the age factor fa (V27 age, Shainy 2026-12-14 05:22)
+    var bh = bmrHour(body), rest = actRest(body);   // V27: one basal rate (男女平均) for resting; activity = the walking models less an 18–29-year-old's basal rate (rest, W per kg), × the age factor at each step's grade (ageFac; V27 age, Shainy 2026-12-14 05:22, 06:17)
     var rows = list.map(function (r) {
-      var ps = packSegs(r, r.p.len), tf = trailTime(r, r.p.len), pf = paceFn(r, tf, k), ef = effortOf(r.p, ps.segs, body, pf, rest), h = hrsOf(r), hs = h ? 'set' : null;
+      var ps = packSegs(r, r.p.len), tf = trailTime(r, r.p.len), pf = paceFn(r, tf, k), ef = effortOf(r.p, ps.segs, body, pf, rest, ageFac), h = hrsOf(r), hs = h ? 'set' : null;
       if (!h && tf && tf.total > 0) { h = [tf.total / 60, tf.total / 60]; hs = tf.src; }   // no time typed: 步程試算's start to arrival
       if (!h && cal && ef.t > 0) { var est = ef.t / 3600 * (1 + cal.stop); h = [est, est]; hs = 'est'; }   // V26: else the walked route's pace and stops
-      var e = ef.e ? [ef.e[0] * fa, ef.e[1] * fa] : null, rr = h ? [bh * h[0], bh * h[1]] : null;
+      var e = ef.e, rr = h ? [bh * h[0], bh * h[1]] : null;
       return { r: r, name: String(r.name || ''), segs: ps.segs, set: ps.set, w: ef.w, wn: ef.wn, e: e, rest: rr, tot: e ? (rr ? [e[0] + rr[0], e[1] + rr[1]] : e.slice()) : null,
                pkm: e && ef.d > 0 ? [e[0] / ef.d * 1000, e[1] / ef.d * 1000] : null, phr: e && ef.t > 0 ? [e[0] / ef.t * 3600, e[1] / ef.t * 3600] : null, hrs: h, hsrc: hs, tsrc: tf ? tf.src : null,
                km: r.p.len / 1000, up: r.p.up, dn: r.p.dn, high: highKm(r.p), main: r === M, cmp: r === C, rec: !!r.recorded, mir: !!r.o.mir };
     });
-    return { body: body, bmr: bh, bmrPm: bmrSpread(body), ageF: fa, actRest: rest, rows: rows, M: rows[0], C: C ? rows[list.indexOf(C)] : null, cal: cal };
+    return { body: body, bmr: bh, bmrPm: bmrSpread(body), ageF: AGE_F[ageKey()], actRest: rest, rows: rows, M: rows[0], C: C ? rows[list.indexOf(C)] : null, cal: cal };
   }
   function kgTxt(v) { return String(Math.round(v * 10) / 10); }
   function kgRange(s) { return (s.lo === s.hi ? kgTxt(s.lo) : kgTxt(s.lo) + '–' + kgTxt(s.hi)) + ' kg'; }
@@ -1686,7 +1690,12 @@ details.help a{color:var(--accent);word-break:break-all}
       runs.forEach(function (rn) {
         toks(rn.t).forEach(function (t) {
           var sp = /^[ \t\n]+$/.test(t), w = tw(t, fontOf(rn.b));
-          if (!sp && x > 0 && x + w > maxW && !/^[，。、；：）」』！？,.;:)%]/.test(t)) { lines.push([]); x = 0; }
+          if (!sp && x > 0 && x + w > maxW && !/^[，。、；：）」』！？,.;:)%]/.test(t)) {
+            var prev = lines[lines.length - 1], carry = [];
+            while (prev.length > 1 && /^[（「『(\[]$/.test(prev[prev.length - 1].t)) carry.unshift(prev.pop());   // V27: an opening bracket never ends a line, it moves down with the next word
+            lines.push([]); x = 0;
+            carry.forEach(function (k) { k.x = x; lines[lines.length - 1].push(k); x += tw(k.t, fontOf(k.b)); });
+          }
           if (sp && x === 0) return;
           lines[lines.length - 1].push({ t: t, b: rn.b, x: x }); x += w;
         });
@@ -1868,7 +1877,7 @@ details.help a{color:var(--accent);word-break:break-all}
     if (rows.some(function (q) { return !q.set; })) notes.push(_t('揹負「未填」的路線只算體重。'));
     if (L.cal && rows.some(function (q) { return q.hsrc === 'est'; })) notes.push(_f('時間標（估）：依「{0}」實走校正推估，移動時間 ×（1＋停留 {1}%）。', L.cal.name, Math.round(L.cal.stop * 100)));   // V26
     if (rows.some(function (q) { return q.e && !q.rest; })) notes.push(_t('時間「未填」的路線不含靜息熱量。'));
-    notes.push(_f('熱量：活動＝每 20 m 依步速、坡度、背重與路況算出的代謝率，扣掉 18–29 歲成人的基礎代謝，再乘年齡係數。坡度 8% 內用 Santee 等人（Pandolf 1977 加下坡修正），12% 以上用 LCDA（Looney 等 2019、2022），中間以雙曲正切漸變；步速用 Tobler 健行函數（平地時速 5 km）{2}；路況係數 η：林道 1.0、一般步道 1.1、樹根岩塊 1.5、泥濘草徑 1.6，有分段時間的路線依各段。靜息＝Schofield（1985）基礎代謝 × 時間（{0}，取男女兩式的平均，每小時約 {1} 大卡，男、女各差約 {3}%）。行走耗能的公式沒有性別項，所以不分男女。', _t(AGE_TXT[ageKey()]), nf(L.bmr), L.cal ? _f('，依「{0}」實走校正為 {1} 倍時間', L.cal.name, L.cal.k.toFixed(2)) : '', Math.round(L.bmrPm)));
+    notes.push(_f('熱量：活動＝每 20 m 依步速、坡度、背重與路況算出的代謝率，扣掉 18–29 歲成人的基礎代謝，再依坡度乘年齡係數。坡度 8% 內用 Santee 等人（Pandolf 1977 加下坡修正），12% 以上用 LCDA（Looney 等 2019、2022），中間以雙曲正切漸變；步速用 Tobler 健行函數（平地時速 5 km）{2}；路況係數 η：林道 1.0、一般步道 1.1、樹根岩塊 1.5、泥濘草徑 1.6，有分段時間的路線依各段。靜息＝Schofield（1985）基礎代謝 × 時間（{0}，取男女兩式的平均，每小時約 {1} 大卡，男、女各差約 {3}%）。行走耗能的公式沒有性別項，所以不分男女。', _t(AGE_TXT[ageKey()]), nf(L.bmr), L.cal ? _f('，依「{0}」實走校正為 {1} 倍時間', L.cal.name, L.cal.k.toFixed(2)) : '', Math.round(L.bmrPm)));
     notes.push(_t(AGE_NOTE[ageKey()]));   // V27 age: the age factor and its studies
     if (rows.some(function (q) { return q.pkm && q.phr; })) notes.push(_t('每公里＝活動熱量 ÷ 步行距離；每小時＝活動熱量 ÷ 行進時間（依步速推估，不含休息）。陡坡步速慢：每公里耗能高，每小時不一定高。'));   // V26 19:15
     notes.push(_t('長時間揹負的耗能會隨時間上升（Patton 等 1991：背重約體重 41% 以上時，12 km 內上升 10–18%），本表未計；低氧也未計。路線資料來自提供的航跡。'));
@@ -2809,7 +2818,7 @@ details.help a{color:var(--accent);word-break:break-all}
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 16px "Barlow Semi Condensed"'), document.fonts.load('500 16px "Barlow Semi Condensed"')]).catch(function () { return null; }) : Promise.resolve();
     Promise.race([fonts, new Promise(function (ok) { setTimeout(ok, 2500); })]).then(drawPreview);
   }
-  window.RPC = { buildDoc: buildDoc, cardData: cardData, makeJpg: makeJpg, makeJpgs: makeJpgs, routes: function () { return ROUTES; }, state: S, refresh: refresh, addParsed: function (p, n) { var r = addParsed(p, n); renderList(); refresh(); return r; }, parseXml: parseXml, loadData: loadData, packText: packText, bmrHour: bmrHour, buildLoadDoc: buildLoadDoc, loadCallout: loadCallout, makeLoadJpg: makeLoadJpg, version: VERSION };
+  window.RPC = { buildDoc: buildDoc, cardData: cardData, makeJpg: makeJpg, makeJpgs: makeJpgs, routes: function () { return ROUTES; }, state: S, refresh: refresh, addParsed: function (p, n) { var r = addParsed(p, n); renderList(); refresh(); return r; }, parseXml: parseXml, loadData: loadData, packText: packText, bmrHour: bmrHour, buildLoadDoc: buildLoadDoc, loadCallout: loadCallout, ageFac: ageFac, makeLoadJpg: makeLoadJpg, version: VERSION };
   init();
 })();
 
