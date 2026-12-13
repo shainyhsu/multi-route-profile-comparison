@@ -398,7 +398,7 @@ details.help a{color:var(--accent);word-break:break-all}
     '標了揹負（重裝／輕裝）的路線，剖面上方會畫出它的距離，並列入「坡度帶與揹負」；勾「列入坡度分級表」的路線列在表中，預設是主路線與實走紀錄。坡度每 100 m 一格；最陡的 300 m／1 km＝任一連續 300 m／1 km 的淨升換算成坡度。': 'A route with a pack load (full pack or daypack) gets a span arrow above the profile and a row under “Grade bands & pack load.” Routes checked “Include in grade table” appear in the table; by default, these are the main route and recorded tracks. Grade is measured over each 100 m; the steepest 300 m or 1 km is the largest net gain over any continuous 300 m or 1 km, expressed as a grade.',
     '地形資料：內政部 20 公尺網格數值地形模型資料；圖磚由 OsmHackTW terrain-rgb 於 2023 年轉製。此開放資料依政府資料開放授權條款（Open Government Data License）進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：': 'Terrain data: Ministry of the Interior 20 m grid digital terrain model; tiles converted by OsmHackTW terrain-rgb in 2023. This open data is released to the public under the Open Government Data License; users may use it in compliance with the terms of that license. Open Government Data License: ',
     '預覽': 'Preview', '圖卡設定與預覽': 'Card settings & preview', '剖面編輯': 'Profile editor',
-    '點線上任一處：截掉前段或後段、新增點、改點的名稱。按住左右滑動可沿著線移動。': 'Tap anywhere on a line to trim the part before or after it, add a point, or rename a point. Hold and slide sideways to move along the line.',
+    '點線上任一處：截掉前段或後段、新增點、改點的名稱。按住左右滑動可沿著線移動。按＋放大（或兩指撐開）再點，位置比較準。': 'Tap anywhere on a line to trim the part before or after it, add a point, or rename a point. Hold and slide sideways to move along the line. Zoom in with + (or spread two fingers) before you tap, for a more exact spot.',
     '點線上任一處開始編輯。': 'Tap a line to start editing.', '海拔': 'elev.', '從這裡開始（截掉前段）': 'Start here (trim before)', '到這裡結束（截掉後段）': 'End here (trim after)',
     '在這裡新增點': 'Add a point here', '縮小': 'Zoom out', '放大': 'Zoom in', '全段': 'Whole', '看全段': 'Show all', '按＋放大（或兩指撐開）再點，位置比較準。': 'Tap + to zoom in (or spread two fingers) for a more exact spot.', '點的名稱': 'Point name', '顯示在圖卡': 'Show on the card', '刪除這個點': 'Delete this point', '恢復全段': 'Restore full route',
     '新的點': 'New point', '收起': 'Hide', '收合': 'Collapse', '收合調整': 'Collapse settings', '複製一條': 'Duplicate', '展開': 'Show', '▲ 展開剖面編輯（加點、截斷、改名）': '▲ Open profile editor (add points, trim, rename)', '▼ 收起': '▼ Hide', '往前': 'Back', '往後': 'Forward', '這裡太靠近另一端，至少要留 100 m。': 'Too close to the other end; keep at least 100 m.',
@@ -521,8 +521,8 @@ details.help a{color:var(--accent);word-break:break-all}
     '男女分列': 'men and women apart', '男女用同一體重，各算一次熱量；做功男女相同。': 'Men and women at the same body weight, energy worked out for each; the work is the same for both.',
     '大卡・男／女，活動＋靜息': 'kcal · men / women, activity + resting', '活動 {0}＋靜息 {1}': 'activity {0} + resting {1}', '活動 {0}（未計靜息）': 'activity {0} (no resting)',
     '男 {0}／女 {1} 大卡': 'men {0} / women {1} kcal',
-    '活動熱量': 'Activity energy', '大卡・男／女，不含靜息': 'kcal · men / women, resting left out', '每公里': 'Per km', '÷ 步行距離': '÷ distance walked',
-    '每小時': 'Per hour', '÷ 行進時間，不含休息': '÷ walking time, stops left out',
+    '活動熱量': 'Activity energy', '男／女，不含靜息': 'men / women, resting left out', '每公里': 'Per km', '大卡／km': 'kcal/km',
+    '每小時': 'Per hour', '大卡／小時・不含休息時間': 'kcal/h · stops left out',
     '每公里與每小時的活動熱量：活動熱量 ÷ 步行距離，以及活動熱量 ÷ 行進時間（依步速推估，不含休息），男女各一行。陡坡走得慢，每公里耗能高，每小時不一定高；比較陡、緩兩條路線時兩個都要看。': 'Activity energy per km and per hour: activity energy ÷ distance walked, and activity energy ÷ walking time (from the pace, stops left out), a line each for men and women. Steep ground is walked slowly: more energy per km, not always more per hour; to compare a steep route with a gentle one, look at both.',
     '每公里＝活動熱量 ÷ 步行距離；每小時＝活動熱量 ÷ 行進時間（依步速推估，不含休息）。陡坡步速慢：每公里耗能高，每小時不一定高。': 'Per km = activity energy ÷ distance walked; per hour = activity energy ÷ walking time (from the pace, stops left out). Steep ground slows the pace: more energy per km, not always more per hour.'
   });
@@ -1836,7 +1836,7 @@ details.help a{color:var(--accent);word-break:break-all}
         g.save(); rr(g, 26, py0, 476, ph, 11); g.fillStyle = '#fffef9'; g.fill(); g.clip();
         g.fillStyle = '#e5ebe1'; g.fillRect(26, py0, 476, 1 + HD);
         var hy = py0 + 1 + 9 + 9.4, uy = py0 + 1 + 9 + 18.8 + 1 + 6.6, fT = F(800, 13), fU = F(600, 10.5);
-        [[X1, M0 - X1 - 8, '活動熱量', '大卡・男／女，不含靜息'], [PA[0], PW, '每公里', '÷ 步行距離'], [PA[1], PW, '每小時', '÷ 行進時間，不含休息']].forEach(function (c) {
+        [[X1, M0 - X1 - 8, '活動熱量', '男／女，不含靜息'], [PA[0], PW, '每公里', '大卡／km'], [PA[1], PW, '每小時', '大卡／小時・不含休息時間']].forEach(function (c) {
           var a = _t(c[2]), b = _t(c[3]), wa = tw(a, fT), wb = tw(b, fU);
           txt(g, a, c[0], hy, wa > c[1] ? F(800, 13 * c[1] / wa) : fT, '#2e493c'); txt(g, b, c[0], uy, wb > c[1] ? F(600, 10.5 * c[1] / wb) : fU, '#456256');
         });
