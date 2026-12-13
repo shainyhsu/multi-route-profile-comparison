@@ -71,12 +71,20 @@ h2{font-size:1.02rem}
 .outrow{flex-wrap:nowrap;min-width:0}   /* V24: the output buttons stay on one line; the picture size sits under them */
 .outrow .btn{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
 .btn[hidden]{display:none}   /* V24: .btn sets display, so hidden needs saying */
-.pks{display:grid;min-width:0}
-.pk{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line);min-width:0}
-.pk:first-child{border-top:0;padding-top:2px}
-.pk-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0}
-.pk-n{flex:1 1 0;min-width:0;overflow-wrap:anywhere;font-size:1rem}   /* the full route name, on as many lines as it needs */
-.pk-v{flex:1 1 100%;font-family:var(--font-num),var(--font-ui);font-weight:600;color:var(--ink2);font-size:.9rem}
+.pks{display:grid;gap:8px;min-width:0}
+.pk{border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}   /* V25: one row a route, opened to set it */
+.pk[open]{border-color:var(--accent-line)}
+.pk>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px;min-width:0;border-radius:10px;cursor:pointer}
+.pk>summary::-webkit-details-marker{display:none}
+.pk>summary::before{content:"";flex:none;width:.42rem;height:.42rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);margin:0 .15rem 0 .1rem;transition:transform .15s}
+.pk[open]>summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+@media (hover:hover){ .pk>summary:hover .pk-n{color:var(--accent)} }   /* no colour left behind by a tap */
+.pk>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pk-t{flex:1 1 auto;display:grid;gap:2px;min-width:0}
+.pk-n{min-width:0;overflow-wrap:anywhere;font-size:1rem}   /* the full route name, on as many lines as it needs */
+.pk-v{font-family:var(--font-num),var(--font-ui);font-weight:600;color:var(--ink2);font-size:.9rem}
+.pk-m{color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}
+.pk-b{display:grid;gap:6px;padding:0 10px 10px;min-width:0}
 .pk-l{min-width:4.2em;color:var(--ink2)}
 .pk .inline input[type=number],.adj .pkset .inline input[type=number]{width:4.6rem}
 .btn{font:inherit;font-size:.93rem;font-weight:600;border:1px solid var(--ctl-line);background:var(--surface);color:var(--ink);padding:.5rem .9rem;border-radius:9px;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;box-shadow:0 1px 2px var(--shadow);transition:border-color .15s,color .15s,background-color .15s}
@@ -105,7 +113,30 @@ input[type=checkbox]{width:1.25rem;height:1.25rem;min-height:0;padding:0;accent-
 @media (max-width:420px){ .form{grid-template-columns:1fr} .card{padding:12px} .btn{min-height:44px} .outrow .btn{font-size:.86rem} }
 @media (max-width:520px){ .outrow{gap:6px} .outrow .btn{padding:.5rem .55rem} .outrow .btn svg{display:none} }   /* V24: room for three buttons on one line */
 @media (max-width:339px){ .outrow{flex-wrap:wrap} }   /* narrower than any current phone: wrap rather than cut a label */
+.form.f3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}   /* boxes line up when a label takes two lines */
+@media (max-width:599px){ .form.f3{grid-template-columns:1fr 1fr} .form.f3>label:last-child{grid-column:1/-1} }
+/* V25 tabs: 980 px and up, a switch atop the right column (剖面圖卡／負荷比較; the routes stay left);
+   narrower, a bar at the bottom like 步程試算's (路線／圖卡／負荷), one at a time */
+.tabbar{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);min-width:0}
+.tabbar button{flex:1 1 0;min-width:0;min-height:44px;padding:.4rem .8rem;border:0;background:none;color:var(--ink2);font:inherit;font-size:.95rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.tabbar button+button{border-left:1px solid var(--line)}
+.tabbar button svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.tabbar button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tabbar .t-s,.tabbar [data-tab=routes]{display:none}
+@media (min-width:980px){ .tab-card #loadCard,.tab-load #prevCard,.tab-load #editCard{display:none!important} }
+@media (max-width:979.98px){
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:32;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--surface);box-shadow:0 -2px 10px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tabbar button{height:56px;min-height:0;padding:0 .25rem;line-height:1.2;flex-direction:column;gap:2px;font-size:1rem;color:var(--muted);background:none}   /* 56 px + the 1 px line = the 57 px the editor and the page leave for it */
+  .tabbar button+button{border-left:0}
+  .tabbar button svg{width:22px;height:22px}
+  .tabbar button[aria-selected=true]{background:none;color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+  .tabbar .t-s{display:inline}.tabbar .t-l{display:none}.tabbar [data-tab=routes]{display:flex}
+  .wrap{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .tab-routes #prevCard,.tab-routes #loadCard,.tab-card #routeCard,.tab-card #editCard,.tab-card #loadCard,.tab-load #routeCard,.tab-load #editCard,.tab-load #prevCard{display:none!important}
+}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--soft)}
+.setrow>.seg{justify-self:start}   /* V25: as wide as its choices */
 .seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .seg label{display:inline-flex;align-items:center;padding:.45rem .9rem;min-height:40px;cursor:pointer;font-size:.93rem;color:var(--ink2);font-weight:500}
 .seg input:checked+label{background:var(--accent);color:var(--accent-ink);font-weight:600}
@@ -182,6 +213,8 @@ details.help a{color:var(--accent);word-break:break-all}
   #editCard.fold{padding-top:10px;border-top:3px solid var(--accent)}
   #editCard.fold .dock-b{flex:1 1 auto;min-height:50px;font-size:1.02rem;font-weight:700;background:var(--accent);border-color:var(--accent);color:#fff;border-radius:10px}
   body.edock .wrap{padding-bottom:calc(var(--edh,0px) + 16px)}
+  #editCard{bottom:calc(57px + env(safe-area-inset-bottom,0px));padding-bottom:8px}   /* V25: on the tab bar */
+  body.edock .wrap{padding-bottom:calc(var(--edh,0px) + 76px + env(safe-area-inset-bottom,0px))}
 }
 .edwrap{min-width:0;position:relative}
 .edzoom{display:flex;align-items:center;gap:6px;margin-top:6px}
@@ -243,6 +276,11 @@ details.help a{color:var(--accent);word-break:break-all}
     </div>
 
     <div class="col">
+    <nav class="tabbar" id="tabBar" role="tablist" aria-label="分頁">
+      <button type="button" role="tab" data-tab="routes" aria-controls="routeCard" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="6.5" r="2"/><path d="M7.5 18.5h7a3 3 0 0 0 0-6h-5a3 3 0 0 1 0-6h7"/></svg><span>路線</span></button>
+      <button type="button" role="tab" data-tab="card" aria-controls="prevCard" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M6.5 15.5 10 11l3 3 2-2 2.5 3.5"/></svg><span class="t-s">圖卡</span><span class="t-l">剖面圖卡</span></button>
+      <button type="button" role="tab" data-tab="load" aria-controls="loadCard" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/><rect x="5" y="7" width="14" height="13" rx="3"/><path d="M9 12.5h6"/></svg><span class="t-s">負荷</span><span class="t-l">負荷比較</span></button>
+    </nav>
     <section class="card" id="editCard" aria-labelledby="hEdit" hidden>
       <div class="ed-top"><h2 id="hEdit">剖面編輯</h2><button type="button" class="dock-b" id="edFold" hidden>收起</button></div>
       <p class="hint edhint">點線上任一處：截掉前段或後段、新增點、改點的名稱。按住左右滑動可沿著線移動。按＋放大（或兩指撐開）再點，位置比較準。</p>
@@ -282,16 +320,19 @@ details.help a{color:var(--accent);word-break:break-all}
 
     <section class="card" id="loadCard" aria-labelledby="hLoad">
       <h2 id="hLoad">負荷比較：做功與熱量</h2>
-      <div class="form">
+      <div class="setrow"><span>身體</span>
+      <div class="form f3">
         <label for="ldBody">體重（kg）<input type="number" id="ldBody" min="10" max="250" step="1" inputmode="decimal" placeholder="50"></label>
-        <label for="ldCmp">對照路線（橘色列與標語）<select id="ldCmp"></select></label>
         <label for="ldAge">年齡層（估靜息代謝）<select id="ldAge"><option value="3">3–9 歲</option><option value="10">10–17 歲</option><option value="18">18–29 歲</option><option value="30">30–59 歲</option><option value="60">60 歲以上</option></select></label>
         <label for="ldSex">性別（估靜息代謝）<select id="ldSex"><option value="">不指定（男女平均）</option><option value="m">男</option><option value="f">女</option></select></label>
       </div>
+      </div>
       <div class="setrow"><span>各路線背重（kg）與時間</span>
+        <p class="hint">點一條路線展開，填背重與時間，載入步程試算的分段時間。</p>
         <div class="pks" id="ldPacks"></div><input type="file" id="ldTrailFile" accept=".json,application/json" hidden>
         <p class="hint">只填第一格＝固定值；兩格都填＝區間，兩端各算一次。背重空白＝只算體重。中途換背重：填從圖上第幾 km 起改背多少。時間填出發到抵達的總時數（含休息），空白就用步程試算的總時間。熱量要先載入步程試算的分段時間。背重和各路線「調整」裡的揹負是同一組數字。</p>
       </div>
+      <div class="form"><label class="full" for="ldCmp">對照路線（橘色列與標語）<select id="ldCmp"></select></label></div>
       <div class="row outrow">
         <button class="btn primary" id="btnLdSave" type="button" disabled data-umami-event="load-export" data-umami-event-as="jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.75M5 7.5l3 3 3-3"/><path d="M2.75 11.5v1.25c0 .7.55 1.25 1.25 1.25h8c.7 0 1.25-.55 1.25-1.25V11.5"/></svg>下載 JPG</button>
         <button class="btn" id="btnLdShare" type="button" hidden data-umami-event="load-export" data-umami-event-as="jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="12" cy="3.5" r="1.75"/><circle cx="4" cy="8" r="1.75"/><circle cx="12" cy="12.5" r="1.75"/><path d="m5.5 7.1 5-2.7M5.5 8.9l5 2.7"/></svg>分享圖片</button>
@@ -446,7 +487,7 @@ details.help a{color:var(--accent);word-break:break-all}
     '高度變化和本頁對不上，可能是別的路線': 'heights do not match this page: maybe another route', '「{0}」{1} km，{2}：移動 {3}、休息 {4}。': '“{0}” {1} km, {2}: moving {3}, breaks {4}. ', '實走時間': 'walked times', '規劃時間': 'planned times',
     '{0} 時 {1} 分': '{0} h {1} min', '這個檔不是步程試算的分段時間（TrailJSON）。': 'This file is not segment times from Hike Time Estimator (TrailJSON).', '已載入「{0}」的分段時間。': 'Segment times loaded for “{0}”.', '讀不到這個檔。': 'The file could not be read.',
     '已移除「{0}」的分段時間。': 'Segment times removed from “{0}”.', '背重和下方「負荷比較」是同一組數字，改一邊另一邊跟著變；剖面圖卡上的揹負文字由背重產生。選重裝或輕裝，圖例下的長度對照才會標出揹負，並列入「坡度帶與揹負」。': 'These pack weights are the same numbers as in the load comparison below; change one and the other follows. The pack label on the profile card comes from them. Pick full pack or daypack to have the length guide under the legend mark it and to list it under “Grade bands and pack load”.', '原本的揹負文字「{0}」：填了背重就改用背重。': 'Earlier pack text “{0}”: once a pack weight is filled in, the weight is used instead.', '負荷比較：依體重、各路線背重、時間與步程試算的分段時間，估算爬升做功與熱量（活動＋靜息），另存成一張直式長圖（JPG／PDF）。': 'Load comparison: from body weight, each route’s pack weight and time, and the segment times from Hike Time Estimator, it estimates the uphill work and the energy (activity + resting), and saves them as one tall card (JPG/PDF).',
-    '大卡': 'kcal', '負荷比較圖': 'Load card', '{0} × {1} px・{2} dpi': '{0} × {1} px · {2} dpi', '負荷比較': 'Load_comparison',
+    '大卡': 'kcal', '負荷比較圖': 'Load card', '{0} × {1} px・{2} dpi': '{0} × {1} px · {2} dpi', '負荷比較': 'Load comparison',
     '未填': 'not set', '（活動 {0}＋靜息 {1}）': ' (activity {0} + resting {1})', '（步程試算）': ' (Hike Time Estimator)', '（實走）': ' (walked)',
     '未載入分段時間': 'No segment times', '只算做功': 'work only', '前 {0} km／{1}，後段／{2}': 'first {0} km: {1}; then {2}', '{0}–{1} km／{2}': '{0}–{1} km: {2}',
     '{0} km 起／{1}': 'from {0} km: {1}', '{0}條登山路線負荷比較': 'Load comparison of {0} hiking routes', '登山路線負荷估算': 'Hiking route load estimate', '{0}的爬升與長下坡負荷，達到{1}的量': '{0} reaches the climbing and long-descent load of {1}',
@@ -467,6 +508,11 @@ details.help a{color:var(--accent);word-break:break-all}
   function _t(s) { return LANG === 'en' && has(EN, s) ? EN[s] : s; }
   function _f(s) { var a = arguments; return _t(s).replace(/\{(\d)\}/g, function (m, i) { var v = a[+i + 1]; return v === undefined ? m : String(v); }); }
   var TITLE_ZH = document.title, NODES = [], ATTRS = [];
+  Object.assign(EN, {   // V25: tabs and the load rows
+    '分頁': 'Tabs', '圖卡': 'Card', '剖面圖卡': 'Profile card', '負荷': 'Load', '身體': 'Body',
+    '點一條路線展開，填背重與時間，載入步程試算的分段時間。': 'Tap a route to set its pack weight and time and to load its segment times from Hike Time Estimator.',
+    '背 {0}・{1}': 'Pack {0} · {1}', '時間未填': 'no time'
+  });
   (function collect() {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
     while ((n = w.nextNode())) {
@@ -1802,7 +1848,7 @@ details.help a{color:var(--accent);word-break:break-all}
     err('');
     var msgs = [];
     if (ROUTES.length && ROUTES.every(function (r) { return r.sample >= 0; })) {   // the sample makes way for the user's own files
-      ROUTES = []; OPEN = {}; if (window.__savekit && window.__savekit.newCase) window.__savekit.newCase();   // V16: own files replacing the sample start a new case
+      ROUTES = []; OPEN = {}; LDOPEN = {}; if (window.__savekit && window.__savekit.newCase) window.__savekit.newCase();   // V16: own files replacing the sample start a new case
       if (S.title === _t(S_TITLE)) S.title = ''; if (S.sub === _t(S_SUB)) S.sub = '';
       syncInputs(); msgs.push(_t('已用新檔案取代範例路線。'));
     }
@@ -2059,6 +2105,7 @@ details.help a{color:var(--accent);word-break:break-all}
         (j === P.length - 1 ? ' <button type="button" class="btn ghost" data-act="pkadd">＋ ' + esc(_t('中途換背重')) + '</button>' : '') + '</div>';
     }).join('');
   }
+  var LDOPEN = {};   // V25: the load rows left open
   function renderPacks() {   // one block a charted route: its full name, pack weight (a range when the second box is filled, changes along the way) and time
     var list = shown(), C = cmpOf(list.filter(function (r) { return r.p && !r.p.err; })), sel = $('ldCmp');
     sel.innerHTML = list.slice(1).map(function (r) { return '<option value="' + r.id + '"' + (r === C ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join('');
@@ -2066,10 +2113,10 @@ details.help a{color:var(--accent);word-break:break-all}
     function v(x) { return x === null || x === undefined ? '' : esc(String(x)); }
     $('ldPacks').innerHTML = list.map(function (r) {
       var h = r.o.hrs || {}, t = r.o.trail, th = t ? Math.round((r.recorded && t.hasW ? t.wt : t.pt) / 6) / 10 : null;
-      return '<div class="pk" data-id="' + r.id + '" data-pk="' + r.id + '"><div class="pk-h">' + lineTile(r, r === mainR(), 'rt-sw') + '<b class="pk-n">' + esc(r.name) + '</b><span class="pk-v"></span></div>' + packRowsHtml(r) +
+      return '<details class="pk" data-id="' + r.id + '" data-pk="' + r.id + '"' + (LDOPEN[r.id] ? ' open' : '') + '><summary class="pk-h">' + lineTile(r, r === mainR(), 'rt-sw') + '<span class="pk-t"><b class="pk-n">' + esc(r.name) + '</b><span class="pk-v"></span><span class="pk-m"></span></span></summary><div class="pk-b">' + packRowsHtml(r) +
         '<div class="inline"><span class="pk-l">' + esc(_t('時間')) + '</span> <input type="number" data-h="lo" step="0.5" min="0" inputmode="decimal" value="' + v(h.lo) + '"' + (th ? ' placeholder="' + th + '"' : '') + ' aria-label="' + esc(_t('時間')) + '"> – <input type="number" data-h="hi" step="0.5" min="0" inputmode="decimal" value="' + v(h.hi) + '" placeholder="' + esc(_t('上限')) + '" aria-label="' + esc(_t('上限')) + '"> ' + esc(_t('小時')) + '</div>' +
         '<div class="inline"><span class="pk-l">' + esc(_t('分段時間')) + '</span> <button type="button" class="btn ghost" data-act="trload">' + esc(_t(t ? '換一個檔' : '載入')) + '</button>' +
-        (t ? ' <button type="button" class="iconbtn" data-act="trdel" aria-label="' + esc(_t('移除分段時間')) + '" title="' + esc(_t('移除分段時間')) + '">' + TRASH + '</button>' : '') + '</div><p class="hint pk-ts">' + esc(trailNote(r)) + '</p></div>';
+        (t ? ' <button type="button" class="iconbtn" data-act="trdel" aria-label="' + esc(_t('移除分段時間')) + '" title="' + esc(_t('移除分段時間')) + '">' + TRASH + '</button>' : '') + '</div><p class="hint pk-ts">' + esc(trailNote(r)) + '</p></div></details>';
     }).join('');
   }
   function loadScale(doc) { var k = PT2PX, a = doc.W * doc.H * k * k; return a > 16e6 ? k * Math.sqrt(16e6 / a) : k; }   // 300 dpi, unless the picture would pass 16 megapixels (the iPhone canvas limit)
@@ -2084,6 +2131,7 @@ details.help a{color:var(--accent);word-break:break-all}
       el.querySelector('.pk-v').textContent = row ? '↑' + rangeTxt(row.w, kjTxt) + ' kJ · ' + (row.tot ? rangeTxt(totShown(row), nf) + ' ' + _t('大卡') +
         (row.rest ? _f('（活動 {0}＋靜息 {1}）', rangeTxt(row.e, kcalTxt), rangeTxt(row.rest, kcalTxt)) : '') : _t('未載入分段時間')) : '—';
       if (r) el.querySelector('.pk-ts').textContent = trailNote(r);
+      el.querySelector('.pk-m').textContent = row ? _f('背 {0}・{1}', packLabel(row), row.hrs ? hrsLabel(row.hrs) + (row.hsrc === 'plan' ? _t('（步程試算）') : row.hsrc === 'walk' ? _t('（實走）') : '') : _t('時間未填')) : '';   // V25: what the closed row needs
     });
     if (!L) { box.replaceChildren(); box.hidden = true; em.hidden = false; $('ldInfo').textContent = ''; return; }
     var doc = buildLoadDoc(L), dpr = Math.min(2, window.devicePixelRatio || 1), wcss = Math.min(440, Math.max(240, $('ldPrev').clientWidth - 6 || 360));
@@ -2123,7 +2171,7 @@ details.help a{color:var(--accent);word-break:break-all}
   function focusAt(box, r) { var ins = document.querySelectorAll(box + ' [data-pk="' + r.id + '"] [data-f="at"]'); if (ins.length) ins[ins.length - 1].focus(); }
   function loadFileName(ext) {
     var t = String(S.title || (mainR() && mainR().name) || 'route').replace(/[\\/:*?"<>|\s]+/g, '_').replace(/_+/g, '_').slice(0, 60);
-    return _t('路線剖面比較').replace(/\s+/g, '_') + '_' + _t('負荷比較') + '_' + t + ext;
+    return _t('路線剖面比較').replace(/\s+/g, '_') + '_' + _t('負荷比較').replace(/\s+/g, '_') + '_' + t + ext;
   }
   function makeLoadJpg() {   // the load card as one JPG: 2,480 px wide, 300 dpi
     var L = loadData(); if (!L) return Promise.reject(new Error('no data'));
@@ -2503,7 +2551,7 @@ details.help a{color:var(--accent);word-break:break-all}
   function sampleJ() { if (!SAMPLE) { try { SAMPLE = JSON.parse($('sampleData').textContent); } catch (e) { SAMPLE = []; } } return SAMPLE; }
   var S_TITLE = '範例：桃山和其他路線', S_SUB = '範例資料取自步程試算的三個範例行程';
   function loadSample() {
-    ROUTES = []; OPEN = {}; if (window.__savekit && window.__savekit.newCase) window.__savekit.newCase();
+    ROUTES = []; OPEN = {}; LDOPEN = {}; if (window.__savekit && window.__savekit.newCase) window.__savekit.newCase();
     sampleJ().forEach(function (s, i) {
       var r = addParsed({ name: LANG === 'en' ? s.nameEn : s.name, pts: s.pts.map(function (p) { return { lat: p[0], lon: p[1], ele: p[2], t: null }; }),
                           wpts: s.wpts.map(function (w) { return { lat: w.lat, lon: w.lon, name: LANG === 'en' ? w.nameEn : w.name }; }) }, '');
@@ -2552,7 +2600,7 @@ details.help a{color:var(--accent);word-break:break-all}
     });
     $('btnClear').addEventListener('click', function () {
       if (!ROUTES.length) return;
-      twoStep(this, _t('再按一次，移除全部路線'), function () { ROUTES = []; OPEN = {}; if (window.__savekit && window.__savekit.newCase) window.__savekit.newCase(); S.title = ''; S.sub = ''; S.note = ''; syncInputs(); renderList(); refresh(); });
+      twoStep(this, _t('再按一次，移除全部路線'), function () { ROUTES = []; OPEN = {}; LDOPEN = {}; if (window.__savekit && window.__savekit.newCase) window.__savekit.newCase(); S.title = ''; S.sub = ''; S.note = ''; syncInputs(); renderList(); refresh(); });
     });
     var rts = $('rts');
     rts.addEventListener('input', onListInput);
@@ -2625,6 +2673,7 @@ details.help a{color:var(--accent);word-break:break-all}
       renderList(); drawLoad(); drawSoon(); saveSoon();
       if (b.getAttribute('data-act') === 'pkadd') focusAt('#ldPacks', r);
     });
+    $('ldPacks').addEventListener('toggle', function (e) { var d = e.target; if (d && d.classList && d.classList.contains('pk')) LDOPEN[d.getAttribute('data-id')] = d.open; }, true);   // V25
     function loadRun(b, note, run) { b.disabled = true; MSGID = 'ldMsg'; msg(note); return run().catch(function (e) { msg(String(e && e.message || e)); }).then(function () { b.disabled = false; MSGID = 'saveMsg'; }); }
     $('btnLdSave').addEventListener('click', function () { loadRun(this, _t('產生圖片中…'), function () { return makeLoadJpg().then(function (o) { return saveAll([o]); }); }); });
     if (canShareFiles()) {
@@ -2657,6 +2706,23 @@ details.help a{color:var(--accent);word-break:break-all}
       syncInputs(); computeAll(); renderList(); refresh();
     });
     window.addEventListener('resize', drawSoon);
+    (function () {   // V25 tabs: under 980 px 路線／圖卡／負荷 one at a time; 980 px and up the routes stay left and the right column switches 圖卡／負荷
+      var tb = $('tabBar'), mq = window.matchMedia ? window.matchMedia('(min-width: 980px)') : null, cur = 'routes';
+      function wide() { return !!(mq && mq.matches); }
+      function apply() {
+        var t = wide() && cur === 'routes' ? 'card' : cur, b = document.body;
+        b.classList.remove('tab-routes', 'tab-card', 'tab-load'); b.classList.add('tab-' + t);
+        Array.prototype.forEach.call(tb.querySelectorAll('button[data-tab]'), function (x) { x.setAttribute('aria-selected', x.getAttribute('data-tab') === t ? 'true' : 'false'); });
+        window.dispatchEvent(new Event('resize'));   // the previews and the editor redraw at their new width
+      }
+      tb.addEventListener('click', function (e) {
+        var x = e.target.closest('button[data-tab]'); if (!x) return;
+        cur = x.getAttribute('data-tab'); apply();
+        if (!wide()) window.scrollTo(0, 0); else if (tb.getBoundingClientRect().top < 0) tb.scrollIntoView({ block: 'start' });
+      });
+      if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+      apply();
+    })();
     edWire();
     computeAll(); renderList(); refresh();
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 16px "Barlow Semi Condensed"'), document.fonts.load('500 16px "Barlow Semi Condensed"')]).catch(function () { return null; }) : Promise.resolve();
