@@ -350,9 +350,10 @@ details.help a{color:var(--accent);word-break:break-all}
         <p>步速：每 20 m 依坡度用 Tobler 健行函數（平地時速 5 km，約 −5% 的緩下坡最快，時速 6 km），每條路線同一套，比較才公平。選一條實走路線校正時，每條路線的移動時間乘上同一個倍數（它的實際移動時間 ÷ Tobler 時間），沒有時間的路線再依它的停留比例估總時間。分段時間（選用）：在步程試算按「下載分段時間」再到這裡載入，會用各段的路況係數與規劃時間；有時間的實走紀錄帶著實際時間，才能當校正基準。兩頁的長度不同時按比例對應；長度差 10% 以上或高度走向相反會提醒。</p>
         <p>長時間揹負的耗能會隨時間上升：Patton 等（1991）背重約體重 41% 以上走 12 km，攝氧量上升 10–18%；這裡未計，低氧也未計。</p>
         <p>靜息熱量＝基礎代謝 × 時間。基礎代謝用 Schofield（1985）依體重與年齡層，男女各算一次（同體重時男性較高）；時間填出發到抵達的總時數（含休息），不填就用步程試算的總時間，再沒有就依實走校正推估（標「估」），都沒有就不算。熱量合計＝活動＋靜息，圖上分開標示：長條的斜線段是靜息，下方兩行是各自的數字。</p>
+        <p>每公里與每小時的活動熱量：活動熱量 ÷ 步行距離，以及活動熱量 ÷ 行進時間（依步速推估，不含休息），男女各一行。陡坡走得慢，每公里耗能高，每小時不一定高；比較陡、緩兩條路線時兩個都要看。</p>
         <p>高度用圖卡上那條平滑剖面（每 20 m 一點、前後三點平均），爬升、下降和上方圖卡相同。區間的兩端各算一次，不是誤差範圍；中途換背重的 km 以圖上的距離為準。</p>
         <p>海拔 3,000 公尺以上的行走距離：平滑剖面在 3,000 m 以上的水平距離，不是停留時間，也不代表高度適應。鏡像（原路折返）的路線標＊，附只走去程的估算。對照路線預設第二條，可在上方改。</p>
-        <p>圖寬 2,480 px（300 dpi），高度隨路線數。分享 PDF：JPG 原樣放進 PDF，傳到訊息 App 不會被壓縮。</p>
+        <p>圖寬 2,480 px（300 dpi），高度隨路線數；整張超過 1,600 萬像素（iPhone 畫布上限）時等比縮小，實際尺寸寫在下載鈕下方。分享 PDF：JPG 原樣放進 PDF，傳到訊息 App 不會被壓縮。</p>
         <p class="hint">出處：Pandolf KB 等 1977，<a href="https://doi.org/10.1152/jappl.1977.43.4.577" target="_blank" rel="noopener">J Appl Physiol 43:577</a>；Santee WR 等 2001，Aviat Space Environ Med 72:562–566；Looney DP、Santee WR 等 2018，<a href="https://academic.oup.com/milmed/article/183/9-10/e357/5025891" target="_blank" rel="noopener">Mil Med 183:e357</a>；Looney DP 等 2019，<a href="https://doi.org/10.1249/MSS.0000000000002002" target="_blank" rel="noopener">Med Sci Sports Exerc 51:1954</a>；Looney DP 等 2022，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8919998/" target="_blank" rel="noopener">PMC8919998</a>；Patton JF 等 1991，<a href="https://doi.org/10.1007/BF00235175" target="_blank" rel="noopener">Eur J Appl Physiol 63:89</a>；Schofield WN 1985，<a href="https://pubmed.ncbi.nlm.nih.gov/4044297/" target="_blank" rel="noopener">PMID 4044297</a>；Tobler W 1993，NCGIA Technical Report 93-1</p>
       </details>
     </section>
@@ -481,7 +482,7 @@ details.help a{color:var(--accent);word-break:break-all}
     '男': 'Men', '女': 'Women', 
     '{0}・{1}': '{0}, {1}', '只填第一格＝固定值；兩格都填＝區間，兩端各算一次。背重空白＝只算體重。中途換背重：填從圖上第幾 km 起改背多少。時間填出發到抵達的總時數（含休息）；空白就用步程試算的總時間，再沒有就依實走校正推估（標「估」）。背重和各路線「調整」裡的揹負是同一組數字。': 'First box only = a fixed value; both boxes = a range, worked out at each end. No pack weight = body weight only. To change the pack along the way, enter from which km on the card and how much. Time is the hours from start to finish, breaks included; left blank, Hike Time Estimator’s total time is used, else an estimate from the walked route that sets the pace (marked “est.”). The pack weights are the same numbers as the pack load in each route’s Adjust.', '加入 GPX 後，這裡會出現負荷比較圖。': 'Add a GPX file and the load card shows here.',
     '爬升做功＝（體重＋背重）× 9.81 × 每段上升的高度，累加成 kJ，是把身體和背包抬高的力學功，不是身體消耗的熱量。下坡不另列做功：往返路線上下坡的力學功一樣大，兩個數字並列容易被相加或相減，兩種讀法都不對；下坡的負荷看累積下降，熱量已含下坡的耗能。': 'Uphill work = (body weight + pack) × 9.81 × the height gained on each stretch, added up in kJ: the mechanical work of lifting body and pack, not the energy the body uses. Downhill work is not listed: on a round trip it equals the uphill work, and two such numbers side by side invite adding or subtracting them, both wrong readings; the downhill load shows in the descent, and the energy includes the cost of going down.', '活動熱量：每 20 m 依步速、坡度、背重與路況算代謝率（W），乘上那一段的移動時間，再扣掉基礎代謝；圖上取到 10 大卡。坡度在 8% 以內用 Santee 等人的公式（Pandolf 1977 加下坡修正，末項用 Looney、Santee 等 2018 更正的 25 × V²；原始資料坡度 −12%～+12%）；12% 以上用 LCDA（Looney 等 2022 的背負公式加 2019 的坡度項，資料坡度 −40%～+45%，超出以端點計）；8%–12% 之間以雙曲正切由前者漸變到後者。兩個公式的背重都有自己的項，不只是和體重相加。路況係數 η：林道 1.0、一般步道 1.1、樹根岩塊 1.5、泥濘草徑 1.6（每條路線選一個，載入分段時間的依各段）；搭車路段不算。': 'Activity energy: for every 20 m, a metabolic rate (W) from speed, grade, pack weight and terrain, times that step’s moving time, less the basal rate; the card rounds to 10 kcal. Up to 8% grade it uses the equation of Santee et al. (Pandolf 1977 with a downhill correction, its last term 25 × V² as corrected by Looney, Santee et al. 2018; their data −12% to +12%); from 12% it uses the LCDA (the backpacking equation of Looney et al. 2022 with their 2019 grade term; data −40% to +45%, steeper taken at the ends); between 8% and 12% a hyperbolic tangent hands one over to the other. Both equations give the pack a term of its own, beyond adding it to body weight. Terrain factor η: forest road 1.0, trail 1.1, roots & rocks 1.5, muddy grass path 1.6 (one for each route, by segment where segment times are loaded); ride stretches are left out.', '步速：每 20 m 依坡度用 Tobler 健行函數（平地時速 5 km，約 −5% 的緩下坡最快，時速 6 km），每條路線同一套，比較才公平。選一條實走路線校正時，每條路線的移動時間乘上同一個倍數（它的實際移動時間 ÷ Tobler 時間），沒有時間的路線再依它的停留比例估總時間。分段時間（選用）：在步程試算按「下載分段時間」再到這裡載入，會用各段的路況係數與規劃時間；有時間的實走紀錄帶著實際時間，才能當校正基準。兩頁的長度不同時按比例對應；長度差 10% 以上或高度走向相反會提醒。': 'Speed: Tobler’s hiking function on the grade of every 20 m (5 km/h on the level, fastest at 6 km/h on a gentle descent of about −5%), the same for every route so they compare fairly. With a walked route chosen to calibrate, every route’s moving time is multiplied by the same factor (its walked moving time ÷ Tobler’s time), and a route without a time gets its total from that route’s stops. Segment times (optional): press Download segment times in Hike Time Estimator, then load them here for each segment’s terrain factor and the planned time; a timed walk brings its own times and can calibrate the pace. When the two pages measure the route differently, the times are laid on by proportion; a length gap of 10% or more, or heights running the other way, are flagged.', '長時間揹負的耗能會隨時間上升：Patton 等（1991）背重約體重 41% 以上走 12 km，攝氧量上升 10–18%；這裡未計，低氧也未計。': 'Energy cost rises over a long carry: in Patton et al. (1991), loads of about 41% of body weight or more raised oxygen uptake by 10–18% over 12 km; that is left out here, as is thin air.',
-    '靜息熱量＝基礎代謝 × 時間。基礎代謝用 Schofield（1985）依體重與年齡層，男女各算一次（同體重時男性較高）；時間填出發到抵達的總時數（含休息），不填就用步程試算的總時間，再沒有就依實走校正推估（標「估」），都沒有就不算。熱量合計＝活動＋靜息，圖上分開標示：長條的斜線段是靜息，下方兩行是各自的數字。': 'Resting energy = basal metabolic rate × time. The basal rate follows Schofield (1985) from body weight and age group, once for men and once for women (higher for men at the same weight); time is the hours from start to finish, breaks included; left blank, Hike Time Estimator’s total time is used, else an estimate from the walked route that sets the pace (marked “est.”); with none of these nothing is added. Total energy = activity + resting, shown apart on the card: the hatched part of the bar is resting, and the two lines below give each number.', '高度用圖卡上那條平滑剖面（每 20 m 一點、前後三點平均），爬升、下降和上方圖卡相同。區間的兩端各算一次，不是誤差範圍；中途換背重的 km 以圖上的距離為準。': 'Heights come from the smoothed line on the card (a point every 20 m, averaged with its neighbours), so ascent and descent match the card above. A range is worked out at each end and is not an error margin; the km of a pack change is the distance on the card.', '海拔 3,000 公尺以上的行走距離：平滑剖面在 3,000 m 以上的水平距離，不是停留時間，也不代表高度適應。鏡像（原路折返）的路線標＊，附只走去程的估算。對照路線預設第二條，可在上方改。': 'Distance walked above 3,000 m: the horizontal distance of the smoothed line at 3,000 m or higher, not the time spent there and not a measure of acclimatization. Mirrored (out-and-back) routes are marked *, with a one-way estimate. The comparison route is the second one unless you pick another above.', '圖寬 2,480 px（300 dpi），高度隨路線數。分享 PDF：JPG 原樣放進 PDF，傳到訊息 App 不會被壓縮。': 'The card is 2,480 px wide (300 dpi); its height grows with the routes. Share PDF puts the JPG in a PDF as is, so messaging apps do not compress it.',
+    '靜息熱量＝基礎代謝 × 時間。基礎代謝用 Schofield（1985）依體重與年齡層，男女各算一次（同體重時男性較高）；時間填出發到抵達的總時數（含休息），不填就用步程試算的總時間，再沒有就依實走校正推估（標「估」），都沒有就不算。熱量合計＝活動＋靜息，圖上分開標示：長條的斜線段是靜息，下方兩行是各自的數字。': 'Resting energy = basal metabolic rate × time. The basal rate follows Schofield (1985) from body weight and age group, once for men and once for women (higher for men at the same weight); time is the hours from start to finish, breaks included; left blank, Hike Time Estimator’s total time is used, else an estimate from the walked route that sets the pace (marked “est.”); with none of these nothing is added. Total energy = activity + resting, shown apart on the card: the hatched part of the bar is resting, and the two lines below give each number.', '高度用圖卡上那條平滑剖面（每 20 m 一點、前後三點平均），爬升、下降和上方圖卡相同。區間的兩端各算一次，不是誤差範圍；中途換背重的 km 以圖上的距離為準。': 'Heights come from the smoothed line on the card (a point every 20 m, averaged with its neighbours), so ascent and descent match the card above. A range is worked out at each end and is not an error margin; the km of a pack change is the distance on the card.', '海拔 3,000 公尺以上的行走距離：平滑剖面在 3,000 m 以上的水平距離，不是停留時間，也不代表高度適應。鏡像（原路折返）的路線標＊，附只走去程的估算。對照路線預設第二條，可在上方改。': 'Distance walked above 3,000 m: the horizontal distance of the smoothed line at 3,000 m or higher, not the time spent there and not a measure of acclimatization. Mirrored (out-and-back) routes are marked *, with a one-way estimate. The comparison route is the second one unless you pick another above.', '圖寬 2,480 px（300 dpi），高度隨路線數；整張超過 1,600 萬像素（iPhone 畫布上限）時等比縮小，實際尺寸寫在下載鈕下方。分享 PDF：JPG 原樣放進 PDF，傳到訊息 App 不會被壓縮。': 'The card is 2,480 px wide (300 dpi); its height grows with the routes. Past 16 megapixels (the iPhone canvas limit) the whole card is scaled down; the actual size is shown under the download buttons. Share PDF puts the JPG in a PDF as is, so messaging apps do not compress it.',
     '出處：Pandolf KB 等 1977，': 'Sources: Pandolf KB et al. 1977, ', '；Santee WR 等 2001，Aviat Space Environ Med 72:562–566；Looney DP、Santee WR 等 2018，': '; Santee WR et al. 2001, Aviat Space Environ Med 72:562–566; Looney DP, Santee WR et al. 2018, ', '；Looney DP 等 2019，': '; Looney DP et al. 2019, ', '；Looney DP 等 2022，': '; Looney DP et al. 2022, ', '；Patton JF 等 1991，': '; Patton JF et al. 1991, ',
     '；Schofield WN 1985，': '; Schofield WN 1985, ', '背重': 'Pack', '0 km 起背': 'From 0 km', 'km 起改背': 'km on, carry',
     '上限': 'max', '移除這段背重': 'Remove this pack change', '中途換背重': 'Change the pack along the way', '時間': 'Time',
@@ -519,7 +520,11 @@ details.help a{color:var(--accent);word-break:break-all}
   Object.assign(EN, {   // V26: men and women at the same weight
     '男女分列': 'men and women apart', '男女用同一體重，各算一次熱量；做功男女相同。': 'Men and women at the same body weight, energy worked out for each; the work is the same for both.',
     '大卡・男／女，活動＋靜息': 'kcal · men / women, activity + resting', '活動 {0}＋靜息 {1}': 'activity {0} + resting {1}', '活動 {0}（未計靜息）': 'activity {0} (no resting)',
-    '男 {0}／女 {1} 大卡': 'men {0} / women {1} kcal'
+    '男 {0}／女 {1} 大卡': 'men {0} / women {1} kcal',
+    '活動熱量': 'Activity energy', '大卡・男／女，不含靜息': 'kcal · men / women, resting left out', '每公里': 'Per km', '÷ 步行距離': '÷ distance walked',
+    '每小時': 'Per hour', '÷ 行進時間，不含休息': '÷ walking time, stops left out',
+    '每公里與每小時的活動熱量：活動熱量 ÷ 步行距離，以及活動熱量 ÷ 行進時間（依步速推估，不含休息），男女各一行。陡坡走得慢，每公里耗能高，每小時不一定高；比較陡、緩兩條路線時兩個都要看。': 'Activity energy per km and per hour: activity energy ÷ distance walked, and activity energy ÷ walking time (from the pace, stops left out), a line each for men and women. Steep ground is walked slowly: more energy per km, not always more per hour; to compare a steep route with a gentle one, look at both.',
+    '每公里＝活動熱量 ÷ 步行距離；每小時＝活動熱量 ÷ 行進時間（依步速推估，不含休息）。陡坡步速慢：每公里耗能高，每小時不一定高。': 'Per km = activity energy ÷ distance walked; per hour = activity energy ÷ walking time (from the pace, stops left out). Steep ground slows the pace: more energy per km, not always more per hour.'
   });
   Object.assign(EN, {   // V26: Tobler pace, calibration, 路況 per route
     '步速': 'Pace', '步速依據（Tobler 健行函數，每 20 m 依坡度）': 'Pace basis (Tobler’s hiking function, by grade every 20 m)',
@@ -1043,7 +1048,7 @@ details.help a{color:var(--accent);word-break:break-all}
     return { ratio: p.len / 1000 / (span || 1), r: corr(A, B), rRev: corr(A, Bv) };
   }
   function effortOf(p, segs, body, tf, rest) {   // work: W = Σ m·g·max(dz, 0), N = Σ m·g·max(−dz, 0) in kJ (N is not shown on the card or the table since 2026-12-13 14:32, kept for checks); activity: Σ (modelW − rest)·t in kcal over each 20 m step at its own speed (tf: V26 the pace, given the grade), null without tf; t: moving seconds
-    var X = p.x, Z = p.z, n = X.length, w = [0, 0], wn = [0, 0], e = tf ? [0, 0] : null, ts = 0;
+    var X = p.x, Z = p.z, n = X.length, w = [0, 0], wn = [0, 0], e = tf ? [0, 0] : null, ts = 0, ds = 0;
     segs.forEach(function (sg) {
       var xs = [sg.a], zs = [zAt(X, Z, sg.a)], up = 0, dn = 0, j0 = 0, j1 = 0, i;
       for (i = 0; i < n; i++) if (X[i] > sg.a && X[i] < sg.b) { xs.push(X[i]); zs.push(Z[i]); }
@@ -1053,7 +1058,7 @@ details.help a{color:var(--accent);word-break:break-all}
         if (!(dx > 0)) continue;
         if (dz > 0) up += dz; else dn -= dz;
         if (!e || !(q = tf(xs[i - 1], xs[i], dz / dx)) || !(q.s > 0)) continue;
-        ts += q.s;
+        ts += q.s; ds += dx;
         v = Math.min(2.5, Math.sqrt(dx * dx + dz * dz) / q.s); g = dz / dx;   // speed along the slope, at most 2.5 m/s (walking)
         j0 += Math.max(0, modelW(body, sg.lo, v, g, q.eta, rest) - rest * body) * q.s;
         j1 += Math.max(0, modelW(body, sg.hi, v, g, q.eta, rest) - rest * body) * q.s;
@@ -1062,7 +1067,7 @@ details.help a{color:var(--accent);word-break:break-all}
       wn[0] += (body + sg.lo) * GRAV * dn / 1000; wn[1] += (body + sg.hi) * GRAV * dn / 1000;
       if (e) { e[0] += j0 / J_KCAL; e[1] += j1 / J_KCAL; }
     });
-    return { w: w, wn: wn, e: e, t: e ? ts : null };
+    return { w: w, wn: wn, e: e, t: e ? ts : null, d: e ? ds : null };   // V26 d: metres walked with a pace (horizontal), for energy per km
   }
   function highKm(p) {   // distance on the smoothed line at or above 3,000 m, in km
     var X = p.x, Z = p.z, d = 0;
@@ -1089,7 +1094,8 @@ details.help a{color:var(--accent);word-break:break-all}
       var x = {};
       SX.forEach(function (o, i) {   // V26: the work is the same for both; the energy differs through the basal rate
         var e = i ? effortOf(r.p, ps.segs, body, pf, o.rest).e : ef.e, rr = h ? [o.bh * h[0], o.bh * h[1]] : null;
-        x[o.sx] = { e: e, rest: rr, tot: e ? (rr ? [e[0] + rr[0], e[1] + rr[1]] : e.slice()) : null };
+        x[o.sx] = { e: e, rest: rr, tot: e ? (rr ? [e[0] + rr[0], e[1] + rr[1]] : e.slice()) : null,
+                    pkm: e && ef.d > 0 ? [e[0] / ef.d * 1000, e[1] / ef.d * 1000] : null, phr: e && ef.t > 0 ? [e[0] / ef.t * 3600, e[1] / ef.t * 3600] : null };   // V26 19:15: activity per km walked, per hour walking (stops left out)
       });
       if (r.o.mir && ps.segs.length === 1 && r.o.from === null && r.o.to === null && !(r.o.real > 0) && (q = oneWayOf(r))) one = effortOf(q, packSegs(r, q.len).segs, body, null, 0);
       return { r: r, name: String(r.name || ''), segs: ps.segs, set: ps.set, w: ef.w, wn: ef.wn, x: x, hrs: h, hsrc: hs, tsrc: tf ? tf.src : null,
@@ -1816,6 +1822,47 @@ details.help a{color:var(--accent);word-break:break-all}
     });
     y += chartH;
 
+    // V26 per km and per hour (Shainy 2026-12-13 19:15): activity energy ÷ the distance walked and ÷ the walking time (stops left out), men and women
+    var PR = rows.filter(function (q) { return q.x.m.pkm && q.x.m.phr; });
+    if (PR.length) {
+      y += 16;
+      var py0 = y, fPN = F(600, 11.5), fPV = F(700, 11.5), fPL = F(600, 10.5), PK = ['pkm', 'phr'];
+      var capR = PK.map(function (key) { return Math.max.apply(null, PR.map(function (q) { return Math.max(q.x.m[key][1], q.x.f[key][1]); })) * 1.1 || 1; });
+      var PV = PK.map(function (key) { return Math.max.apply(null, PR.map(function (q) { return Math.max(tw(rangeTxt(q.x.m[key], nf), fPV), tw(rangeTxt(q.x.f[key], nf), fPV)); })); });
+      var lbW = Math.max(tw(_t('男'), fPL), tw(_t('女'), fPL)), LX = 178, M0 = LX + lbW + 8, PW = (487 - M0 - 14) / 2, PA = [M0, M0 + PW + 14];   // 男／女 once a line, then the two columns
+      var PL = PR.map(function (q) { var ls = wrap([{ t: q.name, b: false }], 126, function () { return fPN; }); return { q: q, ls: ls, h: Math.max(ls.length * 14.5 + 14, 46) }; });
+      var ph = 1 + HD + PL.reduce(function (s, o) { return s + o.h; }, 0) + 1;
+      ops.push(function (g) {
+        g.save(); rr(g, 26, py0, 476, ph, 11); g.fillStyle = '#fffef9'; g.fill(); g.clip();
+        g.fillStyle = '#e5ebe1'; g.fillRect(26, py0, 476, 1 + HD);
+        var hy = py0 + 1 + 9 + 9.4, uy = py0 + 1 + 9 + 18.8 + 1 + 6.6, fT = F(800, 13), fU = F(600, 10.5);
+        [[X1, M0 - X1 - 8, '活動熱量', '大卡・男／女，不含靜息'], [PA[0], PW, '每公里', '÷ 步行距離'], [PA[1], PW, '每小時', '÷ 行進時間，不含休息']].forEach(function (c) {
+          var a = _t(c[2]), b = _t(c[3]), wa = tw(a, fT), wb = tw(b, fU);
+          txt(g, a, c[0], hy, wa > c[1] ? F(800, 13 * c[1] / wa) : fT, '#2e493c'); txt(g, b, c[0], uy, wb > c[1] ? F(600, 10.5 * c[1] / wb) : fU, '#456256');
+        });
+        var ty = py0 + 1 + HD;
+        PL.forEach(function (o) {
+          var q = o.q, cl = clOf(q), acc = q.main || q.cmp ? cl.acc : '#172b25', cy2 = ty + o.h / 2;
+          if (cl.bg) { g.fillStyle = cl.bg; g.fillRect(26, ty, 476, o.h); }
+          g.fillStyle = '#e5e5db'; g.fillRect(26, ty, 476, 1);
+          o.ls.forEach(function (ln, i) { ln.forEach(function (k) { txt(g, k.t, X1 + k.x, cy2 + (i - (o.ls.length - 1) / 2) * 14.5, fPN, q.main ? '#075846' : q.cmp ? '#963722' : '#41584e'); }); });
+          SXK.forEach(function (sk, j) {   // men above, women below; each bar's tick is the main route's value
+            var ly = cy2 + (j ? 8 : -8);
+            txt(g, _t(sk === 'm' ? '男' : '女'), LX, ly, fPL, '#4f6359');
+            PK.forEach(function (key, c) {
+              var v = q.x[sk][key], mv = M.x[sk][key];
+              bar(g, PA[c], ly - 3, PW - PV[c] - 6, v, mv ? mv[0] : null, capR[c], cl, null);
+              txt(g, rangeTxt(v, nf), PA[c] + PW, ly, fPV, acc, 'right');
+            });
+          });
+          ty += o.h;
+        });
+        g.restore();
+        rr(g, 26.5, py0 + 0.5, 475, ph - 1, 10.5); g.strokeStyle = '#dfe0d4'; g.lineWidth = 1; g.stroke();
+      });
+      y += ph;
+    }
+
     // distance walked above 3,000 m, for the routes that go there
     var AR = rows.filter(function (q) { return q.high >= 0.05; });
     if (AR.length) {
@@ -1847,6 +1894,7 @@ details.help a{color:var(--accent);word-break:break-all}
     if (rows.some(function (q) { return q.x.m.e && !q.x.m.rest; })) notes.push(_t('時間「未填」的路線不含靜息熱量。'));
     notes.push(_t('爬升做功：把身體和背包抬高的力學功，不是熱量。下坡不列做功：往返時上下坡的力學功一樣大，相加或相減都沒有意義；下坡的負荷看累積下降，熱量已含下坡耗能。'));
     notes.push(_f('熱量：活動＝每 20 m 依步速、坡度、背重與路況算出的代謝率，扣掉基礎代謝。坡度 8% 內用 Santee 等人（Pandolf 1977 加下坡修正），12% 以上用 LCDA（Looney 等 2019、2022），中間以雙曲正切漸變；步速用 Tobler 健行函數（平地時速 5 km）{2}；路況係數 η：林道 1.0、一般步道 1.1、樹根岩塊 1.5、泥濘草徑 1.6，有分段時間的路線依各段。靜息＝Schofield（1985）基礎代謝 × 時間（{0}，每小時男約 {1}、女約 {3} 大卡）。同體重下做功男女相同，熱量的差別來自基礎代謝。', _t(AGE_TXT[ageKey()]), nf(L.bmr.m), L.cal ? _f('，依「{0}」實走校正為 {1} 倍時間', L.cal.name, L.cal.k.toFixed(2)) : '', nf(L.bmr.f)));
+    if (PR.length) notes.push(_t('每公里＝活動熱量 ÷ 步行距離；每小時＝活動熱量 ÷ 行進時間（依步速推估，不含休息）。陡坡步速慢：每公里耗能高，每小時不一定高。'));   // V26 19:15
     notes.push(_t('長時間揹負的耗能會隨時間上升（Patton 等 1991：背重約體重 41% 以上時，12 km 內上升 10–18%），本表未計；低氧也未計。路線資料來自提供的航跡。'));
     var site = _t('路線剖面比較 © 2026 shainyhsu') + (CS ? '｜' + CS.label : '');
     if (CS && !CS.mod && tw(site + '  ' + CS.url, F(400, 9.6)) <= 476) site += '  ' + CS.url;
